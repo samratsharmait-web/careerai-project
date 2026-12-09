@@ -1,99 +1,111 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="icon" type="image/png" href="favicon.png">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Profile | CareerAI</title>
-  <link rel="stylesheet" href="style.css">
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <title>My profile | CareerAI</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="career-flow.css">
+  <link rel="stylesheet" href="profile-flow.css">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
-
-<body>
-  <section class="auth-page profile-page">
-    <div class="profile-dashboard-card">
-
-      <div class="profile-top">
-        <div class="profile-logo-box">
-  <img src="logo.png" alt="CareerAI Logo">
-</div>
-
-        <div>
-          <h1>My Profile</h1>
-          <p>Your CareerAI account and report summary.</p>
-        </div>
-      </div>
-
-      <div class="profile-grid">
-        <div class="profile-info-box">
-          <h3>Name</h3>
-          <p id="profileName">Loading...</p>
-        </div>
-
-        <div class="profile-info-box">
-          <h3>Email</h3>
-          <p id="profileEmail">Loading...</p>
-        </div>
-
-        <div class="profile-info-box">
-          <h3>Account Created</h3>
-          <p id="profileCreated">Loading...</p>
-        </div>
-
-        <div class="profile-info-box">
-          <h3>Profile Strength</h3>
-          <p id="profileStrength">Loading...</p>
-        </div>
-      </div>
-
-      <div class="profile-report-grid">
-        <div>
-          <h2 id="profileTotalReports">0</h2>
-          <p>Total Reports</p>
-        </div>
-
-        <div>
-          <h2 id="profileCareerReports">0</h2>
-          <p>Career Reports</p>
-        </div>
-
-        <div>
-          <h2 id="profileResumeReports">0</h2>
-          <p>Resume Reports</p>
-        </div>
-      </div>
-
-      <div class="profile-edit-section">
-        <h2>Edit Profile</h2>
-
-        <input type="text" id="editProfileName" placeholder="Enter new name">
-        <button onclick="updateProfileName()">Update Name</button>
-      </div>
-
-      <div class="profile-edit-section">
-        <h2>Change Password</h2>
-
-        <div class="password-field">
-          <input type="password" id="currentPassword" placeholder="Current Password">
-          <button type="button" class="password-toggle" onclick="togglePasswordVisibility('currentPassword', this)">👁️</button>
-        </div>
-
-        <div class="password-field">
-          <input type="password" id="newPassword" placeholder="New Password">
-          <button type="button" class="password-toggle" onclick="togglePasswordVisibility('newPassword', this)">👁️</button>
-        </div>
-
-        <button onclick="changeUserPassword()">Change Password</button>
-      </div>
-
-      <div class="profile-actions">
-        <button onclick="location.href='dashboard.html'">Go to Dashboard</button>
-        <button class="logout-profile-btn" onclick="logoutUser()">Logout</button>
-      </div>
-
+<body class="career-flow profile-flow">
+  <header class="flow-header">
+    <div class="profile-nav">
+      <a class="flow-brand" href="index.html"><span><img src="logo.png" alt="" width="32" height="32"></span>CareerAI</a>
+      <label class="flow-brightness">
+        <span aria-hidden="true">&#9728;</span>
+        <input type="range" min="0" max="100" value="50" id="bgBrightnessSlider" aria-label="Background brightness">
+        <span id="bgPercent">50%</span>
+      </label>
     </div>
-  </section>
+  </header>
 
+  <main class="flow-main profile-dashboard-card">
+    <header class="flow-heading">
+      <a class="flow-back" href="dashboard.html">&larr; Back to dashboard</a>
+      <h1>My profile</h1>
+      <p>Manage your account details, review your report activity, and update your password.</p>
+      <p id="profileLoadMessage" class="profile-message" role="status" data-state="loading">Loading account data&hellip;</p>
+    </header>
+
+    <div class="profile-overview">
+      <section class="flow-panel profile-account" aria-labelledby="profile-account-heading">
+        <div class="profile-identity">
+          <span id="profileAvatar" class="profile-avatar" aria-hidden="true">&mdash;</span>
+          <div>
+            <h2 id="profile-account-heading">Account information</h2>
+            <p id="profileName">&mdash;</p>
+          </div>
+        </div>
+        <dl class="profile-details">
+          <div><dt>Email address</dt><dd id="profileEmail">&mdash;</dd></div>
+          <div><dt>Account created</dt><dd id="profileCreated">&mdash;</dd></div>
+        </dl>
+      </section>
+      <section class="flow-panel profile-report-panel" aria-labelledby="profile-report-heading">
+        <div class="profile-panel-heading">
+          <h2 id="profile-report-heading">Report activity</h2>
+          <div class="profile-strength"><span>Profile strength</span><strong id="profileStrength">&mdash;</strong></div>
+        </div>
+        <dl class="profile-counts">
+          <div><dt>Total reports</dt><dd id="profileTotalReports">&mdash;</dd></div>
+          <div><dt>Career reports</dt><dd id="profileCareerReports">&mdash;</dd></div>
+          <div><dt>Resume reports</dt><dd id="profileResumeReports">&mdash;</dd></div>
+        </dl>
+      </section>
+    </div>
+
+    <div class="profile-settings">
+      <section class="flow-panel" aria-labelledby="profile-edit-heading">
+        <h2 id="profile-edit-heading">Edit profile</h2>
+        <p class="flow-description">Update the name shown on your CareerAI account.</p>
+        <form class="profile-form" onsubmit="event.preventDefault(); updateProfileName()">
+          <label for="editProfileName">Display name</label>
+          <input type="text" id="editProfileName" autocomplete="name" aria-describedby="profile-name-hint">
+          <p class="profile-hint" id="profile-name-hint">Use at least 2 characters.</p>
+          <button class="flow-primary" type="submit">Save name</button>
+        </form>
+        <p class="profile-message" id="profileNameMessage" role="status"></p>
+      </section>
+
+      <section class="flow-panel profile-security" aria-labelledby="profile-security-heading">
+        <div class="profile-section-title"><span class="profile-lock" aria-hidden="true"></span><h2 id="profile-security-heading">Change password</h2></div>
+        <p class="flow-description">Use your current password to make this change. You’ll sign in again afterward.</p>
+        <form class="profile-form" onsubmit="event.preventDefault(); changeUserPassword()">
+          <div class="profile-password-grid">
+            <div>
+              <label for="currentPassword">Current password</label>
+              <div class="profile-password">
+                <input type="password" id="currentPassword" autocomplete="current-password">
+                <button type="button" class="auth-password-toggle" aria-controls="currentPassword" aria-label="Show password" onclick="togglePasswordVisibility('currentPassword', this)">Show</button>
+              </div>
+            </div>
+            <div>
+              <label for="newPassword">New password</label>
+              <div class="profile-password">
+                <input type="password" id="newPassword" autocomplete="new-password" aria-describedby="profile-password-hint">
+                <button type="button" class="auth-password-toggle" aria-controls="newPassword" aria-label="Show password" onclick="togglePasswordVisibility('newPassword', this)">Show</button>
+              </div>
+              <p class="profile-hint" id="profile-password-hint">Use at least 15 characters and no more than 72 UTF-8 bytes.</p>
+            </div>
+          </div>
+          <button class="flow-primary" type="submit">Change password</button>
+        </form>
+        <p class="profile-message" id="profilePasswordMessage" role="status"></p>
+        <div class="profile-recovery">
+          <h3>Forgot your current password?</h3>
+          <p class="flow-description">Request a one-time code at your account email to reset it.</p>
+          <a href="forgot-password.html">Reset with an email code &rarr;</a>
+        </div>
+      </section>
+    </div>
+
+    <footer class="profile-actions">
+      <a href="dashboard.html">Go to dashboard</a>
+      <button type="button" onclick="logoutUser()">Sign out</button>
+    </footer>
+  </main>
   <script src="script.js"></script>
 </body>
 </html>

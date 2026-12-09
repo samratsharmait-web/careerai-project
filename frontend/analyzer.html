@@ -1,113 +1,96 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <link rel="icon" type="image/png" href="favicon.png">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="career-flow.css">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
   <title>Career Analyzer | CareerAI</title>
-
-  <link rel="stylesheet" href="style.css">
-
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
-
-<body>
- 
-
-  <nav>
-    <div class="brand-logo">
-  <img src="logo.png" alt="CareerAI Logo">
-  <h2>CareerAI</h2>
-</div>
-    
-
-    <div>
-      <div class="bg-slider-wrap">
-  <input type="range" min="0" max="100" value="50" id="bgBrightnessSlider">
-  <span id="bgPercent">50%</span>
-</div>
-      <a href="index.html">Home</a>
-      <a href="analyzer.html" class="active-link">Analyzer</a>
-      <a href="resume.html">Resume Career AI</a>
-      <a href="index.html#features">Features</a>
-      <a href="index.html#roadmap">Roadmap</a>
-      <a href="dashboard.html">Dashboard</a>
-      <a href="index.html#reviews">Reviews</a>
-      <a href="index.html#about">About</a>
-    </div>
-  </nav>
-
-  <section class="app-screen real-page-screen">
-
-    <div class="screen-header">
-      <a href="index.html" class="back-link">← Back to Home</a>
-
-      <span class="tag">AI Career Analyzer</span>
-
-      <h2>Career Analyzer</h2>
-
-      <p>
-        Enter your career goal, current status, skills, deadline, and daily study hours.
-        The AI will generate a personalized career analysis.
-      </p>
-    </div>
-
-    <div class="analyzer-layout screen-layout">
-
-      <div class="form-box">
-
-        <input
-          id="careerInput"
-          type="text"
-          placeholder="Example: Software Engineer">
-
-        <input
-          id="currentStatusInput"
-          type="text"
-          placeholder="Current Status (Example: B.Tech IT Student)">
-
-        <textarea
-          id="skillInput"
-          placeholder="Enter your current skills: HTML, CSS, JavaScript"></textarea>
-
-        <input
-          id="targetDeadlineInput"
-          type="text"
-          placeholder="Target Deadline (Example: 2 years)">
-
-        <input
-          id="PractiseHoursInput"
-          type="number"
-          placeholder="Daily Work Hours For Goal Achievement (Example: 3)">
-
-        <button onclick="analyzeCareer()">
-          Analyze Career
-        </button>
-
+<body class="career-flow">
+  <header class="flow-header">
+    <nav class="flow-nav" aria-label="Main navigation">
+      <a class="flow-brand" href="index.html"><span><img src="logo.png" alt="" width="32" height="32"></span>CareerAI</a>
+      <button type="button" class="flow-menu" aria-controls="flow-links" aria-expanded="false">Menu</button>
+      <div class="flow-links" id="flow-links">
+        <a href="index.html">Home</a>
+        <a href="analyzer.html" class="active-link" aria-current="page">Analyzer</a>
+        <a href="resume.html">Resume analysis</a>
+        <a href="index.html#features">Features</a>
+        <a href="index.html#roadmap">Roadmap</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="index.html#reviews">Reviews</a>
+        <a href="index.html#about">About</a>
       </div>
+      <label class="flow-brightness">
+        <span aria-hidden="true">&#9728;</span>
+        <input type="range" min="0" max="100" value="50" id="bgBrightnessSlider" aria-label="Background brightness">
+        <span id="bgPercent">50%</span>
+      </label>
+    </nav>
+  </header>
+  <main class="flow-main">
+    <header class="flow-heading">
+      <a class="flow-back" href="index.html">&larr; Back to home</a>
+      <h1>Career analyzer</h1>
+      <p>Compare your current skills with a target role and get a learning plan that fits your timeline.</p>
+    </header>
 
-      <div class="history-panel">
+    <div class="flow-analyzer-grid">
+      <section class="flow-panel" aria-labelledby="flow-profile">
+        <h2 id="flow-profile">Your career profile</h2>
+        <p class="flow-description">All fields are required.</p>
+        <form class="flow-form" novalidate>
+          <fieldset>
+            <legend><span aria-hidden="true">01</span> Set your target</legend>
+            <div class="flow-fields">
+              <label for="careerInput">Target career
+                <input id="careerInput" type="text" list="flow-careers" placeholder="e.g. Data analyst" required>
+              </label>
+              <datalist id="flow-careers">
+                <option value="Data analyst">
+                <option value="Software engineer">
+                <option value="UX designer">
+                <option value="Financial analyst">
+                <option value="Healthcare administrator">
+              </datalist>
+              <label for="currentStatusInput">Current status
+                <input id="currentStatusInput" type="text" placeholder="e.g. Final-year IT student" required>
+              </label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend><span aria-hidden="true">02</span> Add your current skills</legend>
+            <label class="flow-skill-label" for="skillInput">Skills you already use</label>
+            <textarea id="skillInput" rows="3" placeholder="e.g. Excel, basic Python, data cleaning" aria-describedby="flow-skills-help" required></textarea>
+            <p id="flow-skills-help" class="flow-description">List tools, technical skills, or relevant experience.</p>
+          </fieldset>
+          <fieldset>
+            <legend><span aria-hidden="true">03</span> Set your study plan</legend>
+            <div class="flow-fields">
+              <label for="targetDeadlineInput">Target deadline
+                <input id="targetDeadlineInput" type="text" placeholder="e.g. 6 months" required>
+              </label>
+              <label for="PractiseHoursInput">Daily practice hours
+                <input id="PractiseHoursInput" type="number" step="any" inputmode="decimal" placeholder="e.g. 2" required>
+              </label>
+            </div>
+          </fieldset>
+          <div class="flow-form-actions">
+            <button class="flow-primary" type="submit" onclick="analyzeCareer()">Analyze career</button>
+          </div>
+        </form>
+      </section>
 
-        <div class="history-panel-heading">
-          <h3>Recent Career Analysis History</h3>
-          <p>
-            Recent History of career analysis records will appear here.
-          </p>
-        </div>
-
-        <div id="historyBox" class="history-list">
-          <p>Loading career history...</p>
-        </div>
-
-      </div>
-
+      <section class="flow-panel flow-history" aria-labelledby="flow-history">
+        <h2 id="flow-history">Analysis history</h2>
+        <p class="flow-description">Open a saved report to revisit its AI-generated estimates and recommendations.</p>
+        <div id="historyBox" class="history-list" aria-live="polite"><p>Loading career history&hellip;</p></div>
+      </section>
     </div>
-
-  </section>
-
+  </main>
+  <script src="career-flow.js"></script>
   <script src="script.js"></script>
-
 </body>
-
 </html>

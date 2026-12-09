@@ -4,27 +4,25 @@
   <link rel="icon" type="image/png" href="favicon.png">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AI Career Guidance System</title>
+  <title>CareerAI | Career analysis and roadmaps</title>
 
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="landing.css">
 
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 
-<body>
- 
+<body class="landing">
 
-  <div class="popup-overlay" id="popup">
+
+  <dialog class="popup-overlay" id="popup" aria-labelledby="feedback-title" oncancel="event.preventDefault(); closePopup()">
     <div class="popup-box">
-      <button class="close-popup" onclick="closePopup()">×</button>
+      <button class="close-popup" type="button" aria-label="Close feedback" onclick="closePopup()">×</button>
 
-      <span class="popup-tag">Audience Feedback</span>
-
-      <h2>Help Us Improve Your Experience</h2>
+      <h2 id="feedback-title">How did you find CareerAI?</h2>
 
       <p class="popup-text">
-        Please let us know how you discovered our AI Career Guidance System.
-        Your response will help us understand our audience and improve the platform experience.
+        Your feedback helps us understand how people discover the platform.
       </p>
 
       <div class="review-options">
@@ -47,160 +45,177 @@
         <span>Don't show again</span>
       </label>
     </div>
-  </div>
+  </dialog>
 
-  <nav>
-    <div class="brand-logo">
-  <img src="logo.png" alt="CareerAI Logo">
-  <h2>CareerAI</h2>
-</div>
-
-    <div>
-      <div class="bg-slider-wrap">
-  <input type="range" min="0" max="100" value="50" id="bgBrightnessSlider">
-  <span id="bgPercent">50%</span>
-</div>
-      <a href="#home" class="active-link">Home</a>
-      <a href="#features">Features</a>
-      <a href="#roadmap">Roadmap</a>
-      <a href="#reviews">Reviews</a>
-      <a href="dashboard.html">Dashboard</a>
-      <a href="#about">About</a>
-      <div class="home-account-menu account-menu">
-  <div class="home-account-trigger" onclick="toggleAccountDropdown(event)">
-    <span class="home-account-avatar accountInitial">S</span>
-    <span class="accountName">User</span>
-    <span>⌄</span>
-  </div>
-
-  <div class="account-dropdown home-account-dropdown" id="accountDropdown">
-    <div class="account-dropdown-head">
-      <strong class="accountName">User</strong>
-      <p class="accountEmail">user@email.com</p>
-    </div>
-
-    <a href="profile.html">👤 Manage Profile</a>
-    <a href="dashboard.html">📊 Dashboard</a>
-    <button onclick="logoutUser()">🚪 Logout</button>
-  </div>
-</div>
-    </div>
-  </nav>
-
-  <section id="home" class="hero">
-    <div class="hero-text">
-      <span class="tag">AI Powered Career Intelligence Platform</span>
-
-      <h1>Build Your Future With Smart AI Career Guidance</h1>
-
-      <p>
-        A modern AI-powered platform that analyzes career goals, identifies skill gaps,
-        generates intelligent recommendations, and creates a structured roadmap for future success.
-      </p>
-
-   <a href="analyzer.html" class="hero-btn zip-career-btn">
-  <span class="zip-go">GO</span>
-  <span class="zip-teeth"></span>
-  <span class="zip-reveal">START ANALYSIS</span>
-</a>
-
-      
-    </div>
-
-    <div class="hero-visual">
-      <img
-  src="career-ai-dashboard.jpg"
-  alt="AI Career Guidance Dashboard"
-  class="main-ai-img">
-
-      <div class="glass-stat stat-1">
-        <h4>100%</h4>
-        <p>Career Match</p>
+  <a class="landing-skip"
+  <header class="landing-header">
+    <nav class="landing-nav" aria-label="Main navigation">
+      <a class="landing-brand" href="#home" aria-label="CareerAI home">
+        <span class="landing-brand-mark"><img src="logo.png" alt="" width="36" height="36"></span>
+        <span>CareerAI</span>
+      </a>
+      <button class="landing-menu-toggle" type="button" aria-controls="landing-nav-links" aria-expanded="false">
+        <span class="landing-menu-icon" aria-hidden="true"></span>
+        <span class="landing-visually-hidden">Navigation menu</span>
+      </button>
+      <div class="landing-links" id="landing-nav-links">
+        <a href="#home" class="active-link">Home</a>
+        <a href="#features">Features</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="#reviews">Reviews</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="#about">About</a>
       </div>
-
-      <div class="glass-stat stat-2">
-        <h4>AI</h4>
-        <p>Smart Guidance</p>
+      <div class="landing-tools">
+        <label class="landing-brightness" for="bgBrightnessSlider">
+          <span aria-hidden="true">&#9728;</span>
+          <input type="range" min="0" max="100" value="50" id="bgBrightnessSlider" aria-label="Background brightness">
+          <span id="bgPercent">50%</span>
+        </label>
+        <div class="landing-account account-menu">
+          <button class="landing-account-trigger" type="button" aria-controls="accountDropdown" aria-expanded="false" onclick="toggleAccountDropdown(event)">
+            <span class="landing-avatar accountInitial" aria-hidden="true">S</span>
+            <span class="accountName">User</span>
+            <span aria-hidden="true">&#8964;</span>
+          </button>
+          <div class="account-dropdown landing-dropdown" id="accountDropdown">
+            <div class="account-dropdown-head">
+              <strong class="accountName">User</strong>
+              <p class="accountEmail"></p>
+            </div>
+            <a href="profile.html">Manage profile</a>
+            <a href="dashboard.html">Dashboard</a>
+            <button type="button" onclick="logoutUser()">Log out</button>
+          </div>
+        </div>
       </div>
+    </nav>
+  </header>
 
-      <div class="glass-stat stat-3">
-        <h4>5 Step</h4>
-        <p>Roadmap Plan</p>
+  <main>
+
+  <section id="home" tabindex="-1" class="landing-hero">
+    <div class="landing-hero-copy">
+      <h1>See what it takes to reach your <span>target role</span></h1>
+      <p>Compare your skills with the role you want, see where you need practice, and get a career roadmap based on your goals.</p>
+      <div class="landing-actions">
+        <a class="landing-primary" href="analyzer.html">Start career analysis <span aria-hidden="true">&rarr;</span></a>
+        <a class="landing-secondary" href="#roadmap">How it works <span aria-hidden="true">&darr;</span></a>
       </div>
     </div>
+    <figure class="landing-report">
+      <figcaption>
+        <span>Career analysis</span>
+        <small>Illustrative data</small>
+      </figcaption>
+      <div class="landing-report-body">
+        <div class="landing-report-heading">
+          <div>
+            <p>Target role</p>
+            <h2>Data analyst</h2>
+          </div>
+          <div class="landing-coverage">
+            <span><strong>1 of 3</strong> skills at target</span>
+            <span class="landing-coverage-chart" aria-hidden="true"><i></i><i></i><i></i></span>
+          </div>
+        </div>
+
+        <section class="landing-skill-panel" aria-labelledby="sample-skills">
+          <div class="landing-skill-heading">
+            <h3 id="sample-skills">Skill assessment</h3>
+            <p>Scale of 1–4 · target 3</p>
+          </div>
+          <ul class="landing-skill-list">
+            <li><span>Spreadsheets</span><span class="landing-skill-bar" aria-hidden="true"><i class="at-three"></i></span><span>3 / 4</span></li>
+            <li class="landing-priority"><span>SQL</span><span class="landing-skill-bar" aria-hidden="true"><i class="at-one"></i></span><span>1 / 4</span></li>
+            <li><span>Data visualization</span><span class="landing-skill-bar" aria-hidden="true"><i class="at-two"></i></span><span>2 / 4</span></li>
+          </ul>
+        </section>
+
+        <section class="landing-sample-roadmap" aria-labelledby="sample-roadmap">
+          <h3 id="sample-roadmap">Learning roadmap</h3>
+          <ol class="landing-route">
+            <li><span>01</span>Review skill gaps</li>
+            <li class="landing-route-current" aria-current="step"><span>02</span>Practice SQL</li>
+            <li><span>03</span>Build a dashboard</li>
+          </ol>
+          <div class="landing-report-note">
+            <span class="landing-insight-icon" aria-hidden="true"></span>
+            <div>
+              <strong>AI recommendation</strong>
+              <p>Start with SQL joins to close the largest gap for this role.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </figure>
   </section>
 
-  <section id="features" class="features">
-    <h2>Advanced Project Features</h2>
+  <section id="features" class="landing-section">
+    <h2>From career goal to action plan</h2>
 
-    <div class="cards">
-      <div class="card">
-        <h3>🎯 Career Goal Analysis</h3>
-        <p>Understands the selected career target and identifies the user's future direction.</p>
+    <div class="landing-grid">
+      <div class="landing-card">
+        <h3>Career Goal Analysis</h3>
+        <p>Choose a target role and find out what it requires.</p>
       </div>
 
-      <div class="card">
-        <h3>📊 Skill Gap Detection</h3>
+      <div class="landing-card">
+        <h3>Skill Gap Detection</h3>
         <p>Compares current skills with industry-required skills for the selected profession.</p>
       </div>
 
-      <div class="card">
-        <h3>🤖 AI Recommendation</h3>
-        <p>Provides intelligent suggestions and learning recommendations using AI analysis.</p>
+      <div class="landing-card">
+        <h3>AI Recommendation</h3>
+        <p>Get learning suggestions based on your goals and skill gaps.</p>
       </div>
 
-      <div class="card">
-        <h3>🚀 Career Roadmap</h3>
-        <p>Generates a personalized roadmap to help users achieve career growth efficiently.</p>
+      <div class="landing-card">
+        <h3>Career Roadmap</h3>
+        <p>Turn your assessment into a sequence of steps you can follow.</p>
       </div>
     </div>
   </section>
 
-  <section class="career-categories">
-    <h2>Explore Career Domains</h2>
+  <section class="landing-section landing-domains">
+    <h2>Explore career domains</h2>
 
-    <p class="section-text">
-      Discover multiple professional career domains supported by the AI Career Intelligence System.
+    <p class="landing-section-text">
+      Explore roles and the skills they draw on across six career domains.
     </p>
 
-    <div class="category-grid">
-      <div class="category-card">
-        <div class="category-icon">💻</div>
+    <div class="landing-grid">
+      <div class="landing-card">
         <h3>Technology Careers</h3>
         <p>Software Engineer, AI Engineer, Data Scientist, Web Developer, Cyber Security Expert.</p>
         <span>Skills: Programming, AI, Cloud, Databases</span>
       </div>
 
-      <div class="category-card">
-        <div class="category-icon">🩺</div>
+      <div class="landing-card">
         <h3>Medical Careers</h3>
         <p>Doctor, Surgeon, Pharmacist, Medical Researcher, Healthcare Specialist.</p>
         <span>Skills: Biology, Patient Care, Communication</span>
       </div>
 
-      <div class="category-card">
-        <div class="category-icon">⚖️</div>
+      <div class="landing-card">
         <h3>Law & Government</h3>
         <p>Lawyer, Judge, Civil Services, Public Administration, Legal Advisor.</p>
         <span>Skills: Legal Knowledge, Communication</span>
       </div>
 
-      <div class="category-card">
-        <div class="category-icon">✈️</div>
+      <div class="landing-card">
         <h3>Aviation Careers</h3>
         <p>Pilot, Air Traffic Controller, Aviation Management, Aircraft Engineer.</p>
         <span>Skills: Navigation, Physics, Discipline</span>
       </div>
 
-      <div class="category-card">
-        <div class="category-icon">🎨</div>
+      <div class="landing-card">
         <h3>Design Careers</h3>
         <p>Graphic Designer, UI/UX Designer, Animator, Brand Strategist.</p>
         <span>Skills: Creativity, UI Design, Branding</span>
       </div>
 
-      <div class="category-card">
-        <div class="category-icon">📈</div>
+      <div class="landing-card">
         <h3>Business Careers</h3>
         <p>Entrepreneur, Financial Analyst, Marketing Manager, Business Consultant.</p>
         <span>Skills: Leadership, Analytics, Strategy</span>
@@ -208,122 +223,79 @@
     </div>
   </section>
 
-  <section class="ai-showcase">
-    <h2>AI Based Career Intelligence</h2>
+  <section class="landing-section landing-showcase">
+    <h2>Tools for planning your next move</h2>
 
-    <p class="section-text">
-      The system combines artificial intelligence, visual analytics,
-      and career tracking to deliver a realistic career guidance experience.
+    <p class="landing-section-text">
+      See where you stand, get learning recommendations, and revisit your progress as your skills change.
     </p>
 
-    <div class="showcase-grid">
-      <div class="showcase-card">
-        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80" alt="Skill Analytics">
+    <div class="landing-grid">
+      <div class="landing-card">
         <h3>Skill Analytics</h3>
         <p>Advanced graphical skill analysis and progress monitoring dashboard.</p>
       </div>
 
-      <div class="showcase-card">
-        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80" alt="Career Dashboard">
+      <div class="landing-card">
         <h3>Career Dashboard</h3>
         <p>Professional visual dashboard for tracking career improvement and growth.</p>
       </div>
 
-      <div class="showcase-card">
-       <img
-  src="https://images.unsplash.com/photo-1518770660439-4636190af475?ixlib=rb-4.1.0&auto=format&fit=crop&w=800&q=80&fm=jpg"
-  alt="AI Recommendation"
->
+      <div class="landing-card">
         <h3>AI Recommendation</h3>
         <p>Smart AI-generated recommendations based on career goals and skill gaps.</p>
       </div>
     </div>
   </section>
 
-  <section class="dashboard-preview">
-    <div class="dashboard-text">
-      <h2>Professional Career Intelligence Dashboard</h2>
-
-      <p>
-        The project simulates a realistic AI-powered platform using modern frontend visuals,
-        backend integration, database connectivity, and intelligent recommendation systems.
-      </p>
+  <section class="landing-dashboard landing-section">
+    <div>
+      <h2>Review your progress in one place</h2>
+      <p>Revisit career and resume reports, compare career scores over time, and see which skill gaps show up across your analyses.</p>
+      <a class="landing-secondary" href="dashboard.html">Open dashboard <span aria-hidden="true">&rarr;</span></a>
     </div>
-
-    <div class="dashboard-box">
-      <div class="dash-top">
-        <div class="mini-stats">
-          <div>
-            <h3>100%</h3>
-            <p>AI Accuracy</p>
-          </div>
-
-          <div>
-            <h3>150+</h3>
-            <p>Career Paths</p>
-          </div>
-
-          <div>
-            <h3>24/7</h3>
-            <p>Smart Guidance</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="dash-row">
-        <span>Career Match</span>
-        <div class="bar"><div style="width:100%;"></div></div>
-      </div>
-
-      <div class="dash-row">
-        <span>Skill Readiness</span>
-        <div class="bar"><div style="width:75%;"></div></div>
-      </div>
-
-      <div class="dash-row">
-        <span>Roadmap Progress</span>
-        <div class="bar"><div style="width:95%;"></div></div>
-      </div>
-        </div>
+    <dl class="landing-dashboard-list">
+      <div><dt>Career score over time</dt><dd>Compare scores across your career analyses</dd></div>
+      <div><dt>Future demand</dt><dd>Review demand across the roles you&rsquo;ve explored</dd></div>
+      <div><dt>Recent analyses</dt><dd>Return to your career and resume reports</dd></div>
+    </dl>
   </section>
 
-  <section id="roadmap" class="roadmap roadmap-premium-final">
+  <section id="roadmap" class="landing-section landing-roadmap">
 
-  <span class="tag">AI Career Journey</span>
+  <h2>How your roadmap takes shape</h2>
 
-  <h2>Career Roadmap Flow</h2>
-
-  <p class="section-text">
-    A clear step-by-step process showing how the system converts user input into intelligent career guidance.
+  <p class="landing-section-text">
+    Start with a role in mind and turn your current skills into a plan you can revisit.
   </p>
 
-  <div class="timeline final-timeline">
+  <div class="landing-timeline">
 
-    <div class="step">
+    <div class="landing-step">
       <span>01</span>
       <h3>Select Career Goal</h3>
       <p>User chooses the dream career target.</p>
     </div>
 
-    <div class="step">
+    <div class="landing-step">
       <span>02</span>
       <h3>Enter Current Skills</h3>
       <p>User provides skills, status, and timeline.</p>
     </div>
 
-    <div class="step">
+    <div class="landing-step">
       <span>03</span>
       <h3>AI Detects Gaps</h3>
       <p>AI compares present skills with role requirements.</p>
     </div>
 
-    <div class="step">
+    <div class="landing-step">
       <span>04</span>
       <h3>Generate Roadmap</h3>
       <p>System creates a personalized growth plan.</p>
     </div>
 
-    <div class="step">
+    <div class="landing-step">
       <span>05</span>
       <h3>Track Improvement</h3>
       <p>User can review history and improve continuously.</p>
@@ -333,70 +305,110 @@
 
 </section>
 
-  <section id="reviews" class="features">
-    <h2>Audience Reviews</h2>
+  <section id="reviews" class="landing-section">
+    <h2>Audience reviews</h2>
 
-    <div class="cards">
-      <div class="card">
-        <h3>⭐ Student Feedback</h3>
+    <div class="landing-grid">
+      <div class="landing-card">
+        <h3>Student Feedback</h3>
         <p>“The project provides a realistic AI-based career guidance experience.”</p>
       </div>
 
-      <div class="card">
-        <h3>🚀 Future Potential</h3>
+      <div class="landing-card">
+        <h3>Future Potential</h3>
         <p>“This platform can become highly powerful with real AI integration.”</p>
       </div>
 
-      <div class="card">
-        <h3>📊 Smart System</h3>
+      <div class="landing-card">
+        <h3>Smart System</h3>
         <p>“Professional UI and intelligent roadmap generation make it stand out.”</p>
       </div>
     </div>
   </section>
 
-  <section id="about" class="about-section">
-    <h2>About CareerAI</h2>
+  <section id="about" class="landing-section landing-about">
+    <div class="landing-about-lead">
+      <div>
+        <h2>About CareerAI</h2>
+        <p>CareerAI helps students and professionals assess a target role, identify skill gaps, and turn career and resume feedback into a learning plan.</p>
+      </div>
+      <figure class="landing-about-developer">
+        <img src="samrat.jpeg" alt="Portrait of Mr. Samrat Sharma" width="96" height="96" loading="lazy">
+        <figcaption><span>Project developer</span><strong>Mr. Samrat Sharma</strong></figcaption>
+      </figure>
+    </div>
 
-    <div class="profile-card">
-      <img src="samrat.jpeg" alt="Mr. Samrat Sharma" class="profile-img">
+    <div class="landing-about-mission">
+      <h3>Our mission</h3>
+      <p>Make personalized career guidance practical by giving people a clearer picture of where they stand and what to work on next.</p>
+    </div>
 
-      <h3>Mr. Samrat Sharma</h3>
+    <div class="landing-about-content">
+      <div>
+        <h3>What CareerAI does</h3>
+        <ol class="landing-about-route">
+          <li><h4>Career analysis</h4><p>Compare current skills with a career goal and review readiness, future demand, and a personalized roadmap.</p></li>
+          <li><h4>Resume analysis</h4><p>Review resume strength, shortlisting score, missing skills, and recommendations.</p></li>
+          <li><h4>AI career counselor</h4><p>Ask follow-up questions using your latest career and resume analyses as context.</p></li>
+        </ol>
+      </div>
+      <div class="landing-about-stack">
+        <h3>Technology stack</h3>
+        <dl>
+          <div><dt>Interface</dt><dd>HTML, CSS, JavaScript, Chart.js</dd></div>
+          <div><dt>Application and data</dt><dd>Node.js, Express, MongoDB</dd></div>
+          <div><dt>AI and document processing</dt><dd>Google Gemini, Tesseract.js</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
 
- <p class="about-short-text">
-  CareerAI helps students and professionals make smarter career decisions using AI-powered analysis, resume evaluation, skill gap detection, and personalized career roadmaps.
-</p>
+</main>
 
-<div class="about-feature-grid">
-  <div class="about-feature-card">
-    <h3>Career Analysis</h3>
-    <p>Analyzes career goals, current skills, readiness score, and future demand.</p>
-  </div>
-
-  <div class="about-feature-card">
-    <h3>Resume Intelligence</h3>
-    <p>Checks resume strength, ATS score, missing skills, and improvement areas.</p>
-  </div>
-
-  <div class="about-feature-card">
-    <h3>AI Career Counselor</h3>
-    <p>Provides personalized guidance based on the user’s latest career and resume data.</p>
-  </div>
-</div>
-
-<div class="about-highlight-box">
-  <h3>Our Vision</h3>
-  <p>
-    To make career guidance more intelligent, personalized, and practical for real-world career growth.
-  </p>
-</div>
-
-</div>
-</section>
-
-<footer class="site-footer">
+<footer class="landing-footer">
   <p>CareerAI | AI-Powered Career Intelligence Platform</p>
 </footer>
 
 <script src="script.js"></script>
+<script>
+  {
+    const toggle = document.querySelector('.landing-menu-toggle');
+    const links = document.getElementById('landing-nav-links');
+    const mobileNav = window.matchMedia('(max-width: 720px)');
+
+    function closeMenu() {
+      toggle.setAttribute('aria-expanded', 'false');
+    }
+
+    toggle.addEventListener('click', () => {
+      const expanded = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!expanded));
+    });
+
+    links.addEventListener('click', event => {
+      const link = event.target.closest('a');
+      if (!link || !mobileNav.matches) return;
+      closeMenu();
+      if (link.hash) {
+        const section = document.querySelector(link.hash);
+        section.setAttribute('tabindex', '-1');
+        section.focus({ preventScroll: true });
+      }
+    });
+
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        closeMenu();
+        toggle.focus();
+      }
+    });
+
+    document.addEventListener('click', event => {
+      if (!toggle.contains(event.target) && !links.contains(event.target)) closeMenu();
+    });
+
+    mobileNav.addEventListener('change', closeMenu);
+  }
+</script>
 </body>
 </html>

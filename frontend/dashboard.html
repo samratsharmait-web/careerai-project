@@ -1,289 +1,177 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="icon" type="image/png" href="favicon.png">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Career Dashboard | CareerAI</title>
-  <link rel="stylesheet" href="style.css">
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="dashboard.css">
+  <link rel="stylesheet" href="counselor.css">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
-
-<body>
- 
-
-<section class="career-dashboard-template">
-
-  <aside class="career-sidebar">
-    <div class="career-brand">
-     <div class="brand-logo">
-  <img src="logo.png" alt="CareerAI Logo">
-</div>
-      <div>
-        <h2>CareerAI</h2>
-        <p>AI Driven Career Guidance</p>
+<body class="analytics-dashboard">
+  <div class="career-dashboard-template">
+    <aside class="career-sidebar">
+      <a class="dashboard-brand" href="index.html"><span><img src="logo.png" alt="" width="32" height="32"></span>CareerAI</a>
+      <button type="button" class="dashboard-menu-toggle" aria-controls="dashboard-navigation" aria-expanded="false">Menu</button>
+      <nav class="career-menu" id="dashboard-navigation" aria-label="Dashboard navigation">
+        <a href="dashboard.html" aria-current="page">Dashboard</a>
+        <a href="analyzer.html">Career analysis</a>
+        <a href="resume.html">Resume analysis</a>
+        <a href="index.html#roadmap">Roadmap generator</a>
+        <a href="index.html">Home</a>
+        <a href="index.html#about">About</a>
+      </nav>
+      <div class="career-help-card">
+        <h2>AI career counselor</h2>
+        <p>Get guidance based on your career and resume reports.</p>
+        <button type="button" class="counselor-launch" aria-haspopup="dialog" aria-controls="careerChatOverlay" onclick="openCareerChat()"><span class="counselor-icon" aria-hidden="true"></span>Open counselor <span aria-hidden="true">&rarr;</span></button>
       </div>
-    </div>
+    </aside>
 
-    <div class="career-menu">
-      <a href="dashboard.html" class="active active-link">▣ Dashboard</a>
-      <a href="analyzer.html">▧ Career Analysis</a>
-      <a href="resume.html">▨ Resume Career AI</a>
-      <a href="index.html#roadmap">▤ Roadmap Generator</a>
-      <a href="index.html">⌂ Home</a>
-      <a href="index.html#about">⚙ About</a>
-    </div>
-
-    <div class="career-help-card">
-  <div class="bot-circle">🤖</div>
-  <h3>Need help choosing your career path?</h3>
-  <p>Chat with your AI Career Counselor based on your career and resume reports.</p>
-  <button onclick="openCareerChat()">
-    Chat with AI →
-  </button>
-</div>
-  </aside>
-
-  <main class="career-main">
-
-    <div class="career-topbar">
-
-  <div>
-    <h1>Career Intelligence Dashboard ✨</h1>
-    <p>Your career journey analytics and insights overview</p>
-  </div>
-  <div class="bg-slider-wrap dashboard-slider">
-  <input type="range" min="0" max="100" value="50" id="bgBrightnessSlider">
-  <span id="bgPercent">50%</span>
-</div>
-
-  <div class="career-search dashboard-search-box">
-  <span>⌕</span>
-  <input type="text" id="dashboardSearchInput" placeholder="Search reports, careers, skills, score...">
-  <small>Ctrl + K</small>
-  <div id="dashboardSearchResults" class="dashboard-search-results"></div>
-</div>
-
- <div class="career-user">
-
-  <div class="bell" id="notificationBell">
-    🔔<span id="notificationCount">0</span>
-    <div id="notificationDropdown" class="notification-dropdown"></div>
-  </div>
-
-  <div class="account-menu">
-    <div class="account-trigger" onclick="toggleAccountDropdown(event)">
-      <div class="avatar accountInitial">S</div>
-
-      <div class="user-info">
-        <strong class="accountName">User</strong>
-        <p>Explorer</p>
-      </div>
-    </div>
-
-    <div class="account-dropdown">
-      <div class="account-dropdown-head">
-        <strong class="accountName">User</strong>
-        <p class="accountEmail">user@email.com</p>
-      </div>
-
-      <a href="profile.html">👤 Manage Profile</a>
-      <a href="dashboard.html">📊 Dashboard</a>
-      <button onclick="logoutUser()">🚪 Logout</button>
-    </div>
-  </div>
-
-</div>
-
-</div>
-
-    <div class="career-stat-grid">
-      <div class="career-stat purple">
-        <div>
-          <h4>Total Analyses</h4>
-          <h2 id="totalAnalyses">0</h2>
-          <p id="totalAnalysesBreakdown">0 Career + 0 Resume reports</p>
-        </div>
-        <span>📋</span>
-      </div>
-
-      <div class="career-stat blue">
-        <div>
-          <h4>Average Readiness Score</h4>
-<h2 id="averageScore">0%</h2>
-<p id="averageScoreBreakdown">Career Avg: 0% | Resume Avg: 0%</p>
-        </div>
-        <span>🎯</span>
-      </div>
-
-      <div class="career-stat green">
-        <div>
-          <h4>Highest Score</h4>
-          <h2 id="highestScore">0%</h2>
-          <p id="highestCareer">N/A</p>
-        </div>
-        <span>🏆</span>
-      </div>
-
-      <div class="career-stat orange">
-        <div>
-          <h4>Future Demand</h4>
-          <h2 id="averageFutureDemand">0%</h2>
-          <p id="futureDemandDetail">Highest Demand: N/A</p>
-        </div>
-        <span>🛡️</span>
-      </div>
-
-      <div class="career-stat pink">
-  <div>
-    <h4>Profile Strength</h4>
-    <h2 id="profileStrengthText">No Data</h2>
-    <p id="profileStrengthNote">Based on Career + Resume data</p>
-  </div>
-  <span>✅</span>
-</div>
-    </div>
-
-    <div class="career-chart-grid">
-      <div class="career-panel line-panel">
-        <div class="panel-head">
-          <h3>⌁ Career Score Over Time</h3>
-          <span>Last 30 Days</span>
-        </div>
-
-   <div class="chart-container">
-  <canvas id="careerScoreChart"></canvas>
-</div>
-</div>
-
-      <div class="career-panel risk-panel">
-        <div class="panel-head">
-          <h3>📈 Future Demand Distribution</h3>
-          <span>Demand</span>          
-        </div>
-
-        <div class="risk-content">
-          <div class="donut">
-            <b id="totalAnalysesDonut">0</b>
-            <small>Total</small>
+    <main class="career-main">
+      <header class="career-topbar">
+        <div class="dashboard-controls">
+          <div class="career-search">
+            <span aria-hidden="true">&#8981;</span>
+            <input type="search" id="dashboardSearchInput" aria-label="Search reports" placeholder="Search reports">
+            <kbd>Ctrl K</kbd>
+            <div id="dashboardSearchResults" class="dashboard-search-results"></div>
           </div>
-
-          <div class="risk-list">
-          <div class="risk-row">
-  <div>
-    <span>🟢 High Demand</span>
-    <small id="highDemandCareers">No reports</small>
-  </div>
-  <strong id="highDemand">0</strong>
-</div>
-
-<div class="risk-row">
-  <div>
-    <span>🟠 Medium Demand</span>
-    <small id="mediumDemandCareers">No reports</small>
-  </div>
-  <strong id="mediumDemand">0</strong>
-</div>
-
-<div class="risk-row">
-  <div>
-    <span>🔴 Low Demand</span>
-    <small id="lowDemandCareers">No reports</small>
-  </div>
-  <strong id="lowDemand">0</strong>
-</div>
+          <div class="dashboard-utilities">
+            <label class="dashboard-slider">
+              <span aria-hidden="true">&#9728;</span>
+              <input type="range" min="0" max="100" value="50" id="bgBrightnessSlider" aria-label="Background brightness">
+              <span id="bgPercent">50%</span>
+            </label>
+            <div class="dashboard-notifications">
+              <button type="button" class="bell" id="notificationBell" aria-label="Notifications: 0" aria-controls="notificationDropdown" aria-expanded="false"><span class="dashboard-bell-icon" aria-hidden="true"></span><span id="notificationCount">0</span></button>
+              <div id="notificationDropdown" class="notification-dropdown"></div>
+            </div>
+            <div class="account-menu">
+              <button type="button" class="account-trigger" onclick="toggleAccountDropdown(event)" aria-controls="dashboard-account-dropdown" aria-expanded="false">
+                <span class="avatar accountInitial" aria-hidden="true">U</span><span class="accountName">Account</span>
+              </button>
+              <div class="account-dropdown" id="dashboard-account-dropdown">
+                <div class="account-dropdown-head"><strong class="accountName">Account</strong><p class="accountEmail"></p></div>
+                <a href="profile.html">Manage profile</a>
+                <a href="dashboard.html">Dashboard</a>
+                <button type="button" onclick="logoutUser()">Log out</button>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
-    </div>
-
-    <div class="career-bottom-grid">
-      <div class="career-panel">
-        <div class="panel-head">
-          <h3>Top Career Interests</h3>
-          <span>★</span>
+        <div class="dashboard-heading">
+          <div><h1>Career dashboard</h1><p>Track readiness and revisit your career and resume reports. AI-generated scores are estimates.</p></div>
+          <a class="dashboard-primary" href="analyzer.html">New career analysis <span aria-hidden="true">&rarr;</span></a>
         </div>
-        <div id="topCareersList" class="career-interest-list">
-          <p>No career data available.</p>
-        </div>
-      </div>
+      </header>
 
-      <div class="career-panel">
-        <div class="panel-head">
-          <h3>Skill Gap Overview</h3>
-          <span>62%</span>
+      <p class="dashboard-load-message" id="dashboardLoadMessage" role="status">Loading dashboard…</p>
+      <dl class="career-stat-grid" aria-label="Career report statistics">
+        <div class="dashboard-stat"><dt>Total analyses</dt><dd id="totalAnalyses">0</dd><dd id="totalAnalysesBreakdown" class="dashboard-note">No reports yet</dd></div>
+        <div class="dashboard-stat"><dt>Average readiness</dt><dd id="averageScore">&mdash;</dd><dd id="averageScoreBreakdown" class="dashboard-note">Across career and resume reports</dd></div>
+        <div class="dashboard-stat"><dt>Highest score</dt><dd id="highestScore">&mdash;</dd><dd id="highestCareer" class="dashboard-note">Best saved report</dd></div>
+        <div class="dashboard-stat"><dt>Future demand</dt><dd id="averageFutureDemand">&mdash;</dd><dd id="futureDemandDetail" class="dashboard-note">Across saved analyses</dd></div>
+        <div class="dashboard-stat dashboard-strength" id="dashboardProfileStrength">
+          <dt>Profile strength</dt>
+          <dd id="profileStrengthText">No data</dd>
+          <dd class="dashboard-strength-steps" aria-hidden="true"><i></i><i></i><i></i><i></i></dd>
+          <dd id="profileStrengthNote" class="dashboard-note">Based on career and resume reports</dd>
         </div>
+      </dl>
 
-        <div class="skill-circle">
-          <div>
-            <h2>62%</h2>
-            <p>Skills Match</p>
+      <div class="career-chart-grid">
+        <section class="career-panel line-panel" aria-labelledby="readiness-heading">
+          <div class="panel-head"><h2 id="readiness-heading">Readiness over time</h2><span>Recent analyses</span></div>
+          <div class="chart-container">
+            <p id="dashboardChartEmpty">Your readiness trend will appear after you save an analysis.</p>
+            <canvas id="careerScoreChart" role="img" aria-label="Readiness scores from recent analyses" hidden></canvas>
           </div>
-        </div>
-
-        <div class="skill-legend">
-          <p><span class="green-dot"></span> Matched Skills</p>
-          <p><span class="orange-dot"></span> Missing Skills</p>
-          <p><span class="purple-dot"></span> Other Skills</p>
-        </div>
+        </section>
+        <section class="career-panel risk-panel" aria-labelledby="demand-heading">
+          <div class="panel-head"><h2 id="demand-heading">Future demand</h2></div>
+          <div class="risk-content">
+            <div class="donut"><b id="totalAnalysesDonut">0</b><small>Distinct roles</small></div>
+            <div class="risk-list">
+              <div class="risk-row"><div><span>High demand</span><small id="highDemandCareers">No reports</small></div><strong id="highDemand">0</strong></div>
+              <div class="risk-row"><div><span>Medium demand</span><small id="mediumDemandCareers">No reports</small></div><strong id="mediumDemand">0</strong></div>
+              <div class="risk-row"><div><span>Low demand</span><small id="lowDemandCareers">No reports</small></div><strong id="lowDemand">0</strong></div>
+            </div>
+          </div>
+        </section>
       </div>
 
-      <div class="career-panel">
-        <div class="panel-head">
-          <h3>Recent Analyses</h3>
-          <span id="viewAllReportsBtn" onclick="showAllDashboardReports()" style="cursor:pointer;">View All</span>
-        </div>
-
-        <div id="recentAnalysesList" class="recent-list">
-          <p>No recent analysis found.</p>
-        </div>
+      <div class="career-bottom-grid">
+        <section class="career-panel" aria-labelledby="interests-heading">
+          <div class="panel-head"><h2 id="interests-heading">Top career interests</h2></div>
+          <div id="topCareersList" class="career-interest-list"><p>No career data available.</p></div>
+        </section>
+        <section class="career-panel" aria-labelledby="skills-heading">
+          <div class="panel-head"><h2 id="skills-heading">Skill gap overview</h2></div>
+          <div class="dashboard-skill"><strong id="dashboardSkillValue">&mdash;</strong><span>Skill match estimate</span></div>
+          <meter id="dashboardSkillMeter" min="0" max="100" aria-label="Skill match estimate" hidden></meter>
+          <p class="dashboard-note">Uses average report readiness as an estimate of skill match.</p>
+        </section>
+        <section class="career-panel dashboard-history" aria-labelledby="history-heading">
+          <div class="panel-head">
+            <h2 id="history-heading">Recent analyses</h2>
+            <button type="button" id="viewAllReportsBtn" onclick="showAllDashboardReports()" style="display:none">View all</button>
+          </div>
+          <div id="recentAnalysesList" class="recent-list"><p>No recent analyses yet.</p></div>
+        </section>
       </div>
-    </div>
 
-    <div class="career-chat-overlay" id="careerChatOverlay">
-  <div class="career-chat-box">
-
-    <div class="career-chat-header">
-  <div>
-    <h3>🤖 AI Career Counselor</h3>
-    <p>Ask career, roadmap, resume, skill, or interview questions.</p>
+      <dialog class="counselor-dialog" id="careerChatOverlay" aria-labelledby="dashboard-counselor-heading" onclose="document.querySelector('.counselor-launch').focus()">
+        <div class="counselor-layout">
+          <div class="career-chat-header">
+            <div>
+              <h3 id="dashboard-counselor-heading">AI career counselor</h3>
+              <p>Career plans, resumes, skills, and interviews</p>
+            </div>
+            <div class="career-chat-header-actions">
+              <button type="button" class="clear-chat-btn" onclick="clearCareerChatHistory()">Clear history</button>
+              <button type="button" class="close-chat-btn" aria-label="Close counselor" onclick="closeCareerChat()" autofocus>×</button>
+            </div>
+          </div>
+          <div class="career-chat-messages" id="careerChatMessages" role="log">
+            <div class="bot-message"><span class="counselor-message-label">Counselor</span><div>Tell me what role you’re working toward or what you’d like to improve in your resume.</div></div>
+          </div>
+          <form class="career-chat-input-area" onsubmit="event.preventDefault(); sendCareerChat()">
+            <p id="careerChatFeedback" role="status"></p>
+            <input type="text" id="careerChatInput" aria-label="Ask the career counselor" aria-describedby="careerChatFeedback" placeholder="Ask a career question" enterkeyhint="send">
+            <button type="submit" id="careerChatSendBtn">Send</button>
+          </form>
+        </div>
+      </dialog>
+    </main>
   </div>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
+  <script>
+    {
+      const menu = document.querySelector('.dashboard-menu-toggle');
+      const navigation = document.getElementById('dashboard-navigation');
+      const mobile = matchMedia('(max-width: 760px)');
 
-  <div class="career-chat-header-actions">
-    <button class="clear-chat-btn" onclick="clearCareerChatHistory()">
-      Clear
-    </button>
-<button class="close-chat-btn" onclick="closeCareerChat()">×</button>
-  </div>
-</div>
+      function closeNavigation() {
+        menu.setAttribute('aria-expanded', 'false');
+      }
 
-    <div class="career-chat-messages" id="careerChatMessages">
-      <div class="bot-message">
-        Hello! I am your AI Career Counselor. Ask me about your career path, skills, resume, projects, roadmap, or interview preparation.
-      </div>
-    </div>
-
-    <div class="career-chat-input-area">
-      <input 
-        type="text" 
-        id="careerChatInput" 
-        placeholder="Ask your career question..."
-        onkeydown="handleCareerChatEnter(event)"
-      >
-
-      <button id="careerChatSendBtn" onclick="sendCareerChat()">
-        Send
-      </button>
-    </div>
-
-  </div>
-</div>
-
-  </main>
-
-</section>
-
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<script src="script.js"></script>
+      menu.addEventListener('click', () => {
+        menu.setAttribute('aria-expanded', String(menu.getAttribute('aria-expanded') !== 'true'));
+      });
+      navigation.addEventListener('click', event => {
+        if (event.target.closest('a')) closeNavigation();
+      });
+      mobile.addEventListener('change', closeNavigation);
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+          closeNavigation();
+          menu.focus();
+        }
+      });
+    }
+  </script>
 </body>
 </html>

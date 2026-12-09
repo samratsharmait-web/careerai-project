@@ -1,39 +1,43 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="icon" type="image/png" href="favicon.png">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Resume Result | CareerAI</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="career-flow.css">
+  <link rel="stylesheet" href="resume-flow.css">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <title>Resume Report | CareerAI</title>
 </head>
+<body class="career-flow resume-flow">
+  <header class="flow-header">
+    <nav class="flow-nav" aria-label="Main navigation">
+      <a class="flow-brand" href="index.html"><span><img src="logo.png" alt="" width="32" height="32"></span>CareerAI</a>
+      <button type="button" class="flow-menu" aria-controls="flow-links" aria-expanded="false">Menu</button>
+      <div class="flow-links" id="flow-links"><a href="index.html">Home</a>
+        <a href="resume.html">Resume analyzer</a>
+        <a href="dashboard.html">Dashboard</a></div>
+      <label class="flow-brightness">
+        <span aria-hidden="true">&#9728;</span>
+        <input type="range" min="0" max="100" value="50" id="bgBrightnessSlider" aria-label="Background brightness">
+        <span id="bgPercent">50%</span>
+      </label>
+    </nav>
+  </header>
 
-<body>
-
-  <header class="result-navbar">
-  <div class="result-brand">
-    <img src="logo.png" alt="CareerAI Logo">
-    <h2>CareerAI</h2>
-  </div>
-
-  <nav class="result-nav-links">
-    <a href="index.html">Home</a>
-    <a href="resume.html">Resume Analyzer</a>
-    <a href="dashboard.html">Dashboard</a>
-  </nav>
-</header>
-
-<section class="app-screen real-page-screen">
-  <div class="screen-header">
-    <a href="resume.html" class="back-link">← Back to Resume Analyzer</a>
-    <span class="tag">AI Resume Intelligence Report</span>
-    <h2>Your Resume Analysis Result</h2>
-    <p>A structured AI-generated resume report covering resume strength, shortlisting score, missing skills, career fit, and improvement direction.</p>
-  </div>
-
-  <div id="resumeFullResult"></div>
-</section>
-
-<script src="script.js"></script>
+  <main class="flow-main">
+    <header class="flow-heading">
+      <a class="flow-back" href="resume.html">&larr; Back to resume analyzer</a>
+      <h1>Resume report</h1>
+      <p>Review your career match and what to improve. AI-generated scores are estimates, not guarantees of shortlisting or hiring.</p>
+    </header>
+    <div id="resumeFullResult">
+      <div class="loading-box" role="status"><p>Loading your resume report&hellip;</p></div>
+    </div>
+  </main>
+  <script src="career-flow.js"></script>
+  <script src="/assets/report-sanitizer.js"></script>
+  <script src="script.js"></script>
+  <script src="resume-flow.js"></script>
 </body>
 </html>

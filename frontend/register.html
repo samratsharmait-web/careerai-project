@@ -1,94 +1,63 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="icon" type="image/png" href="favicon.png">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Register | CareerAI</title>
-  <link rel="stylesheet" href="style.css">
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="career-flow.css">
+  <link rel="stylesheet" href="auth-flow.css">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <title>Create an account | CareerAI</title>
 </head>
-
-<body>
-
-  <section class="modern-auth-page">
-
-    <div class="modern-auth-wrapper register-layout">
-
-      <div class="auth-side-panel">
-        <div class="auth-side-content">
-          <div class="auth-side-logo">
-            <img src="logo.png" alt="CareerAI Logo">
-          </div>
-
-          <h1>Start Your CareerAI Journey</h1>
-
-          <p>
-            Create your account to analyze your career path, improve your resume,
-            track your progress, and receive AI-powered career recommendations.
-          </p>
-
-          <div class="auth-feature-list">
-            <span>Personalized Roadmap</span>
-            <span>Career Readiness Score</span>
-            <span>AI Career Counselor</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="auth-form-panel">
-        <div class="auth-logo">
-          <img src="logo.png" alt="CareerAI Logo">
-        </div>
-
-        <h2>Create Account</h2>
-        <p class="auth-subtitle">Build your personalized career profile.</p>
-
-        <input 
-          type="text" 
-          id="registerName" 
-          placeholder="Full Name" 
-          required
-        >
-
-        <input 
-          type="email" 
-          id="registerEmail" 
-          placeholder="Email Address" 
-          required
-        >
-
-        <div class="password-field">
-          <input type="hidden" id="registerPassword">
-
-          <input 
-            type="text" 
-            id="registerPasswordVisible" 
-            placeholder="Password" 
-            autocomplete="off"
-            required
-            oninput="handleSmartPasswordInput('registerPassword', 'registerPasswordVisible')"
-          >
-
-          <button 
-            type="button" 
-            class="password-toggle"
-            onclick="toggleSmartPassword('registerPassword', 'registerPasswordVisible', this)"
-          >👁️</button>
-        </div>
-
-        <button type="button" onclick="registerUser()">Create Account</button>
-
-        <p class="auth-switch">
-          Already have an account?
-          <a href="login.html">Login here</a>
-        </p>
-      </div>
-
+<body class="career-flow auth-flow">
+  <header class="auth-header">
+    <div class="auth-header-inner">
+      <a class="flow-brand" href="index.html"><span><img src="logo.png" alt="" width="32" height="32"></span>CareerAI</a>
+      <label class="flow-brightness">
+        <span aria-hidden="true">&#9728;</span>
+        <input type="range" min="0" max="100" value="50" id="bgBrightnessSlider" aria-label="Background brightness">
+        <span id="bgPercent">50%</span>
+      </label>
     </div>
-
-  </section>
-
+  </header>
+  <main class="auth-shell">
+    <section class="auth-panel" aria-labelledby="auth-heading">
+      <h1 id="auth-heading">Create an account</h1>
+      <p class="auth-intro">Save your analyses and track your progress toward a target role.</p>
+      <div id="authMessage" aria-live="polite" aria-atomic="true"></div>
+      <form class="auth-fields" novalidate>
+        <div class="auth-field">
+          <label for="registerName">Full name</label>
+          <input id="registerName" type="text" autocomplete="name" required>
+        </div>
+        <div class="auth-field">
+          <label for="registerEmail">Email address</label>
+          <input id="registerEmail" type="email" autocomplete="username" placeholder="you@example.com" required>
+        </div>
+        <div class="auth-field">
+          <label for="registerPasswordVisible">Password</label>
+          <input type="hidden" id="registerPassword">
+          <div class="auth-password">
+            <input id="registerPasswordVisible" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="register-password-hint" required oninput="handleSmartPasswordInput('registerPassword', 'registerPasswordVisible')">
+            <button type="button" class="auth-password-toggle" aria-label="Show password" aria-controls="registerPasswordVisible" onclick="toggleSmartPassword('registerPassword', 'registerPasswordVisible', this)">Show</button>
+          </div>
+          <p class="auth-hint" id="register-password-hint">Use at least 15 characters and no more than 72 UTF-8 bytes.</p>
+        </div>
+        <button class="flow-primary" type="submit" onclick="registerUser()">Create account</button>
+      </form>
+      <p class="auth-switch">Already have an account? <a href="login.html">Sign in</a></p>
+    </section>
+    <aside class="auth-context" aria-label="CareerAI workspace">
+      <h2>Find your next career step</h2>
+      <p>See where your skills fit today and build a plan for the role you want.</p>
+      <ol class="auth-route">
+        <li><span>01</span><div><strong>Choose a target role</strong><p>Assess your career fit</p></div></li>
+        <li><span>02</span><div><strong>Review your skills</strong><p>Find gaps in your experience or resume</p></div></li>
+        <li><span>03</span><div><strong>Build your roadmap</strong><p>Plan what to learn next</p></div></li>
+      </ol>
+    </aside>
+  </main>
   <script src="script.js"></script>
+  <script src="auth-flow.js"></script>
 </body>
 </html>

@@ -1,0 +1,359 @@
+﻿.analytics-dashboard {
+  --dashboard-bg: #202327;
+  --dashboard-surface: #282b30;
+  --dashboard-raised: #31363d;
+  --dashboard-ink: #f0f2f4;
+  --dashboard-muted: #afb6c0;
+  --dashboard-line: rgba(240, 242, 244, .14);
+  --dashboard-accent: #38bdf8;
+  --dashboard-chart-fill: rgba(56, 189, 248, .12);
+  --demand-high: #38bdf8;
+  --demand-medium: #8da2b2;
+  --demand-low: #5a6877;
+  color-scheme: dark;
+  margin: 0;
+  background: var(--dashboard-bg);
+  color: var(--dashboard-ink);
+  font: 400 14px/1.55 Poppins, sans-serif;
+}
+.analytics-dashboard[data-theme="light"] {
+  --dashboard-bg: #eff1f3;
+  --dashboard-surface: #fafbfc;
+  --dashboard-raised: #e6e9ed;
+  --dashboard-ink: #1f2329;
+  --dashboard-muted: #52606e;
+  --dashboard-line: rgba(31, 35, 41, .15);
+  --dashboard-accent: #0b5d80;
+  --dashboard-chart-fill: rgba(11, 93, 128, .1);
+  --demand-high: #0b5d80;
+  --demand-medium: #788c9c;
+  --demand-low: #b7c1ca;
+  color-scheme: light;
+}
+@supports (color: hsl(from white h s calc(l * .5))) {
+  .analytics-dashboard {
+    --dashboard-bg: hsl(from var(--page-bg, #172235) 215 10% calc(7 + l * .38 + clamp(0, (l - 45.25) * 100, 1) * 61));
+  }
+}
+.analytics-dashboard *, .analytics-dashboard *::before, .analytics-dashboard *::after { box-sizing: border-box; }
+.analytics-dashboard [hidden] { display: none !important; }
+.analytics-dashboard :is(h1, h2, h3, h4, p, dl, dd) { margin: 0; }
+.analytics-dashboard :is(h1, h2, h3) { font: 600 20px/1.2 "Space Grotesk", sans-serif; }
+.analytics-dashboard p { color: var(--dashboard-muted); }
+.analytics-dashboard a { color: inherit; text-decoration: none; }
+.analytics-dashboard :is(button, input) { font: inherit; }
+.analytics-dashboard button { color: inherit; cursor: pointer; }
+.analytics-dashboard :focus-visible { outline: 2px solid var(--dashboard-accent); outline-offset: 3px; }
+.analytics-dashboard .career-dashboard-template {
+  display: grid;
+  grid-template-columns: 224px minmax(0, 1fr);
+  min-height: 100vh;
+}
+.analytics-dashboard .career-sidebar {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  min-height: 100vh;
+  padding: 24px 16px;
+  border-inline-end: 1px solid var(--dashboard-line);
+  background: var(--dashboard-surface);
+}
+.analytics-dashboard .dashboard-brand {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 8px;
+  margin-inline: 8px;
+  font: 600 24px/1 "Space Grotesk", sans-serif;
+}
+.analytics-dashboard .dashboard-brand span {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border: 1px solid #344653;
+  border-radius: 10px;
+  background: #0d1720;
+}
+.analytics-dashboard .dashboard-brand img { display: block; object-fit: contain; }
+.analytics-dashboard .career-menu { display: grid; gap: 4px; margin-top: 28px; }
+.analytics-dashboard .career-menu a {
+  display: flex;
+  min-height: 40px;
+  align-items: center;
+  padding: 8px 12px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: var(--dashboard-muted);
+}
+.analytics-dashboard .career-menu a:hover,
+.analytics-dashboard .career-menu a[aria-current] {
+  background: var(--dashboard-raised);
+  color: var(--dashboard-ink);
+}
+.analytics-dashboard .career-menu a[aria-current] {
+  border-color: var(--dashboard-line);
+  border-inline-start: 2px solid var(--dashboard-accent);
+  font-weight: 600;
+}
+.analytics-dashboard .dashboard-menu-toggle { display: none; }
+.analytics-dashboard .career-help-card {
+  margin-top: 32px;
+  padding: 12px;
+  border: 1px solid var(--dashboard-line);
+  border-radius: 12px;
+}
+.analytics-dashboard .career-help-card h2 { font-size: 16px; }
+.analytics-dashboard .career-help-card p { margin-block: 8px; font-size: 12px; }
+.analytics-dashboard :is(.career-help-card button, #viewAllReportsBtn) {
+  padding: 4px 0;
+  border: 0;
+  background: transparent;
+  color: var(--dashboard-accent);
+  font-size: 13px;
+  font-weight: 600;
+}
+.analytics-dashboard .career-main { width: 100%; max-width: 1480px; min-width: 0; margin-inline: auto; padding: 24px 32px 40px; }
+.analytics-dashboard .dashboard-controls,
+.analytics-dashboard .dashboard-heading { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.analytics-dashboard .dashboard-controls { padding-bottom: 16px; border-bottom: 1px solid var(--dashboard-line); }
+.analytics-dashboard .dashboard-heading { margin-block: 24px 20px; }
+.analytics-dashboard h1 { font-size: clamp(32px, 4vw, 48px); letter-spacing: -.045em; }
+.analytics-dashboard .dashboard-heading p { margin-top: 4px; }
+.analytics-dashboard .dashboard-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #38bdf8;
+  color: #071923;
+  font-size: 13px;
+  font-weight: 600;
+}
+.analytics-dashboard .dashboard-primary:hover { background: #7dd3fc; }
+.analytics-dashboard .career-search,
+.analytics-dashboard .dashboard-utilities,
+.analytics-dashboard .dashboard-slider,
+.analytics-dashboard :is(.account-trigger, .bell) { display: flex; align-items: center; gap: 8px; }
+.analytics-dashboard .career-search { position: relative; flex: 1; max-width: 336px; min-width: 0; padding: 0 12px; }
+.analytics-dashboard :is(.career-search, .account-trigger, .bell, .dashboard-menu-toggle) {
+  min-height: 40px;
+  border: 1px solid var(--dashboard-line);
+  border-radius: 8px;
+  background: var(--dashboard-surface);
+}
+.analytics-dashboard .career-search input { width: 100%; min-width: 0; padding: 8px 0; border: 0; background: transparent; color: inherit; }
+.analytics-dashboard .career-search kbd { flex: none; color: var(--dashboard-muted); font-size: 11px; }
+.analytics-dashboard .dashboard-slider { color: var(--dashboard-muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.analytics-dashboard #bgBrightnessSlider { width: 64px; accent-color: var(--dashboard-accent); }
+.analytics-dashboard #bgPercent { min-width: 4ch; }
+.analytics-dashboard :is(.account-menu, .dashboard-notifications) { position: relative; min-width: 0; }
+.analytics-dashboard :is(.account-trigger, .bell) { padding: 4px 8px; }
+.analytics-dashboard .account-trigger { max-width: min(144px, 100%); }
+.analytics-dashboard .account-trigger .accountName { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.analytics-dashboard .avatar {
+  display: grid;
+  flex: 0 0 28px;
+  height: 28px;
+  place-items: center;
+  border-radius: 6px;
+  background: var(--dashboard-raised);
+  color: var(--dashboard-accent);
+  font-weight: 600;
+}
+.analytics-dashboard .dashboard-bell-icon { width: 11px; height: 12px; border: 1px solid currentColor; border-radius: 6px 6px 2px 2px; }
+.analytics-dashboard #notificationCount { color: var(--dashboard-muted); font-size: 12px; }
+.analytics-dashboard :is(.account-dropdown, .notification-dropdown, .dashboard-search-results) {
+  position: absolute;
+  z-index: 4;
+  top: calc(100% + 8px);
+  right: 0;
+  display: none;
+  width: min(264px, calc(100vw - 32px));
+  max-height: 320px;
+  overflow: auto;
+  padding: 8px;
+  border: 1px solid var(--dashboard-line);
+  border-radius: 12px;
+  background: var(--dashboard-surface);
+  box-shadow: 0 12px 28px rgb(0 0 0 / .14);
+}
+.analytics-dashboard .dashboard-search-results { right: auto; left: 0; width: min(336px, calc(100vw - 32px)); }
+.analytics-dashboard :is(.account-dropdown, .notification-dropdown, .notification-report-list).show { display: block; }
+.analytics-dashboard :is(.account-dropdown-head, .account-dropdown a, .account-dropdown button, .notification-item, .notification-title, .notification-report, .dashboard-search-item, .search-empty) {
+  display: block;
+  width: 100%;
+  padding: 8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  overflow-wrap: anywhere;
+  text-align: start;
+}
+.analytics-dashboard :is(.account-dropdown a, .account-dropdown button, .notification-title, .notification-report, .dashboard-search-item):hover { background: var(--dashboard-raised); cursor: pointer; }
+.analytics-dashboard .notification-title { display: flex; justify-content: space-between; gap: 8px; }
+.analytics-dashboard .dashboard-result-meta { display: block; color: var(--dashboard-muted); font-size: 12px; }
+.analytics-dashboard .dashboard-load-message:not(:empty) { margin-bottom: 12px; padding: 8px 12px; border: 1px solid var(--dashboard-line); border-radius: 8px; }
+.analytics-dashboard .notification-report-list { display: none; }
+.analytics-dashboard .account-dropdown-head { border-bottom: 1px solid var(--dashboard-line); }
+
+.analytics-dashboard :is(.career-stat-grid, .career-chart-grid, .career-bottom-grid) { display: grid; gap: 16px; margin-bottom: 16px; }
+.analytics-dashboard .career-stat-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 1.25fr); }
+.analytics-dashboard .career-chart-grid { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+.analytics-dashboard .career-bottom-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, 1.5fr); }
+.analytics-dashboard :is(.dashboard-stat, .career-panel) {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--dashboard-line);
+  border-radius: 12px;
+  background: var(--dashboard-surface);
+}
+.analytics-dashboard .dashboard-stat { padding: 16px; overflow-wrap: anywhere; }
+.analytics-dashboard .dashboard-stat dt { color: var(--dashboard-muted); font-size: 13px; }
+.analytics-dashboard .dashboard-stat dd:not(.dashboard-note, .dashboard-strength-steps),
+.analytics-dashboard .dashboard-skill strong {
+  margin-block: 4px;
+  font: 600 30px/1.15 "Space Grotesk", sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.analytics-dashboard .dashboard-note,
+.analytics-dashboard :is(.career-interest-list, .recent-list) > p { color: var(--dashboard-muted); font-size: 12px; }
+.analytics-dashboard .dashboard-strength { border-top-color: var(--dashboard-accent); }
+.analytics-dashboard #profileStrengthText { color: var(--dashboard-accent); font-size: 24px; }
+.analytics-dashboard .dashboard-strength-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin: 8px 0; }
+.analytics-dashboard .dashboard-strength-steps i { height: 4px; border-radius: 2px; background: var(--dashboard-raised); }
+.analytics-dashboard .dashboard-strength:is([data-level="weak"], [data-level="developing"], [data-level="good"], [data-level="strong"]) i:first-child,
+.analytics-dashboard .dashboard-strength:is([data-level="developing"], [data-level="good"], [data-level="strong"]) i:nth-child(2),
+.analytics-dashboard .dashboard-strength:is([data-level="good"], [data-level="strong"]) i:nth-child(3),
+.analytics-dashboard .dashboard-strength[data-level="strong"] i:nth-child(4) { background: var(--dashboard-accent); }
+.analytics-dashboard .panel-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 16px; }
+.analytics-dashboard .panel-head span { color: var(--dashboard-muted); font-size: 12px; text-align: end; }
+.analytics-dashboard .chart-container { position: relative; height: 236px; }
+.analytics-dashboard #dashboardChartEmpty {
+  display: grid;
+  height: 100%;
+  place-items: center;
+  padding: 12px;
+  border: 1px dashed var(--dashboard-line);
+  border-radius: 8px;
+  text-align: center;
+}
+.analytics-dashboard .risk-content { display: grid; grid-template-columns: 96px minmax(0, 1fr); align-items: center; gap: 16px; }
+.analytics-dashboard .donut {
+  position: relative;
+  display: grid;
+  width: 96px;
+  height: 96px;
+  align-content: center;
+  justify-items: center;
+  border-radius: 50%;
+  background: var(--dashboard-raised);
+}
+.analytics-dashboard .donut::before { position: absolute; inset: 8px; border-radius: inherit; background: var(--dashboard-surface); content: ""; }
+.analytics-dashboard .donut > * { z-index: 1; }
+.analytics-dashboard .donut b { font: 600 24px/1 "Space Grotesk", sans-serif; font-variant-numeric: tabular-nums; }
+.analytics-dashboard .donut small { color: var(--dashboard-muted); font-size: 10px; }
+.analytics-dashboard :is(.risk-row, .career-interest-item) {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  padding-block: 8px;
+  border-bottom: 1px solid var(--dashboard-line);
+  overflow-wrap: anywhere;
+}
+.analytics-dashboard :is(.risk-row, .career-interest-item):last-child { border-bottom: 0; }
+.analytics-dashboard .risk-row span { font-size: 13px; }
+.analytics-dashboard .risk-row span::before { display: inline-block; width: 8px; height: 8px; margin-inline-end: 6px; border-radius: 50%; background: var(--demand-high); content: ""; }
+.analytics-dashboard .risk-row:nth-child(2) span::before { background: var(--demand-medium); }
+.analytics-dashboard .risk-row:nth-child(3) span::before { background: var(--demand-low); }
+.analytics-dashboard .risk-row small { display: block; color: var(--dashboard-muted); font-size: 11px; }
+.analytics-dashboard .dashboard-skill { display: grid; gap: 4px; }
+.analytics-dashboard .dashboard-skill span { color: var(--dashboard-muted); font-size: 12px; }
+.analytics-dashboard #dashboardSkillMeter { width: 100%; height: 12px; margin-block: 8px; appearance: none; }
+.analytics-dashboard #dashboardSkillMeter::-webkit-meter-bar { height: 8px; border: 0; border-radius: 4px; background: var(--dashboard-raised); }
+.analytics-dashboard #dashboardSkillMeter::-webkit-meter-optimum-value { border-radius: 4px; background: var(--dashboard-accent); }
+.analytics-dashboard #dashboardSkillMeter::-moz-meter-bar { background: var(--dashboard-accent); }
+.analytics-dashboard .dashboard-skill + meter + p { margin-top: 8px; }
+.analytics-dashboard .recent-item {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  border: 0;
+  border-top: 1px solid var(--dashboard-line);
+  background: transparent;
+  text-align: start;
+}
+.analytics-dashboard .recent-item:hover { background: var(--dashboard-raised); }
+.analytics-dashboard .recent-item strong { display: block; overflow-wrap: anywhere; font-size: 13px; }
+.analytics-dashboard .recent-item small { display: block; color: var(--dashboard-muted); font-size: 11px; }
+.analytics-dashboard .recent-item > span:last-child { flex: none; color: var(--dashboard-accent); font-size: 12px; font-variant-numeric: tabular-nums; }
+
+.analytics-dashboard .login-success-popup {
+  position: fixed;
+  z-index: 12;
+  right: 16px;
+  bottom: 16px;
+  display: none;
+  max-width: calc(100% - 32px);
+  padding: 12px 16px;
+  border: 1px solid var(--dashboard-line);
+  border-radius: 8px;
+  background: var(--dashboard-surface);
+}
+.analytics-dashboard .login-success-popup.show { display: block; }
+
+@media (max-width: 1200px) {
+  .analytics-dashboard .risk-content { grid-template-columns: 1fr; }
+  .analytics-dashboard .donut { justify-self: center; }
+  .analytics-dashboard .career-main { padding-inline: 24px; }
+}
+@media (max-width: 980px) {
+  .analytics-dashboard .career-dashboard-template { grid-template-columns: 176px minmax(0, 1fr); }
+  .analytics-dashboard .career-stat-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .analytics-dashboard .dashboard-strength { grid-column: span 2; }
+  .analytics-dashboard .career-bottom-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .analytics-dashboard .dashboard-history { grid-column: 1 / -1; }
+}
+@media (max-width: 760px) {
+  .analytics-dashboard .career-dashboard-template { display: block; }
+  .analytics-dashboard .career-sidebar { position: static; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px; min-height: 0; padding: 12px 16px; border: 0; border-bottom: 1px solid var(--dashboard-line); }
+  .analytics-dashboard .dashboard-brand { margin: 0; }
+  .analytics-dashboard .dashboard-menu-toggle { display: block; padding: 8px 12px; }
+  .analytics-dashboard .career-menu { display: none; grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; }
+  .analytics-dashboard .dashboard-menu-toggle[aria-expanded="true"] ~ .career-menu { display: grid; }
+  .analytics-dashboard .career-help-card {
+    display: flex;
+    flex-wrap: wrap;
+    grid-column: 1 / -1;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 0;
+    padding: 4px 0 0;
+    border: 0;
+  }
+  .analytics-dashboard .career-help-card p { display: none; }
+  .analytics-dashboard .career-main { padding: 16px; }
+  .analytics-dashboard .dashboard-controls { flex-wrap: wrap; gap: 8px; }
+  .analytics-dashboard .dashboard-heading { flex-wrap: wrap; margin-block: 20px 16px; }
+  .analytics-dashboard .career-search { max-width: none; }
+  .analytics-dashboard .career-search kbd { display: none; }
+  .analytics-dashboard .career-chart-grid { grid-template-columns: 1fr; }
+  .analytics-dashboard .risk-content { grid-template-columns: 96px minmax(0, 1fr); }
+}
+@media (max-width: 480px) {
+  .analytics-dashboard .dashboard-controls { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .analytics-dashboard .dashboard-utilities { position: relative; justify-content: space-between; }
+  .analytics-dashboard .dashboard-notifications { position: static; }
+  .analytics-dashboard .dashboard-slider { margin-right: auto; }
+  .analytics-dashboard .career-stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .analytics-dashboard .career-bottom-grid { grid-template-columns: 1fr; }
+  .analytics-dashboard :is(.dashboard-stat, .career-panel) { padding: 12px; }
+  .analytics-dashboard .line-panel .chart-container { height: 200px; }
+}
