@@ -1,4 +1,4 @@
-async function analyzeCareer() {
+﻿async function analyzeCareer() {
     const career = document.getElementById("careerInput")?.value.trim();
     const skills = document.getElementById("skillInput")?.value.trim();
     const currentStatus = document.getElementById("currentStatusInput")?.value.trim();
@@ -43,7 +43,7 @@ async function analyzeCareer() {
 
         const data = await response.json();
 
-        console.log("Career analyze response:", data);
+
 
         if (!data.success) {
             alert(data.message || "Career analysis failed.");
@@ -78,6 +78,21 @@ async function analyzeCareer() {
     }
 }
 
+function renderSavedReport(container, html) {
+    if (!window.DOMPurify?.isSupported) {
+        container.textContent = "The report could not be displayed safely. Reload the page and try again.";
+        return;
+    }
+    const report = window.DOMPurify.sanitize(html, {
+        ALLOWED_TAGS: ["div", "section", "article", "h2", "h3", "h4", "p", "span", "small", "strong", "b", "em", "i", "br", "ul", "ol", "li"],
+        ALLOWED_ATTR: ["class"],
+        ALLOW_DATA_ATTR: false,
+        ALLOW_ARIA_ATTR: false,
+        RETURN_DOM_FRAGMENT: true
+    });
+    container.replaceChildren(report);
+}
+
 function loadResultPage() {
     const resultBox = document.getElementById("result");
     if (!resultBox) return;
@@ -97,7 +112,7 @@ function loadResultPage() {
     }
 
     if (savedResult) {
-        resultBox.innerHTML = savedResult;
+        renderSavedReport(resultBox, savedResult);
     } else {
     resultBox.innerHTML = `
         <div class="result-card premium-ai-report">
@@ -134,15 +149,15 @@ async function loadCareerHistory() {
         historyBox.innerHTML = `
             <div class="history-top-bar">
                 <button class="delete-all-btn" onclick="deleteAllHistory(event)">
-                    Delete All History
+                    Delete all history
                 </button>
             </div>
 
            ${data.history.map(item => `
     <div class="history-item career-history-card" data-id="${item._id}">
-        <button class="delete-btn career-delete-btn" data-id="${item._id}">×</button>
-        <h3>${item.career || "Career Analysis"}</h3>
-        <p><strong>Skills:</strong> ${item.skills || "Not available"}</p>
+        <button type="button" class="delete-btn career-delete-btn" data-id="${item._id}" aria-label="Delete career report">×</button>
+        <h3><button type="button" class="career-history-open">${safeText(item.career || "Career Analysis")}</button></h3>
+        <p><strong>Skills:</strong> ${safeText(item.skills || "Not available")}</p>
         <p><strong>Future Demand:</strong> ${item.futureDemandScore || 0}%</p>
     </div>
 `).join("")}
@@ -184,7 +199,7 @@ function showHistoryResult(item) {
 
             <div class="report-title-box">
                 <span class="tag">Saved AI Career Report</span>
-                <h2>${item.career || "Previous Career Analysis"}</h2>
+                <h2>${safeText(item.career || "Previous Career Analysis")}</h2>
                 <p>This is a saved AI-powered career analysis report with future automation risk insights.</p>
             </div>
 
@@ -195,7 +210,7 @@ function showHistoryResult(item) {
                 </div>
 
                 <div class="summary-card">
-                    <h3>${item.career || "N/A"}</h3>
+                    <h3>${safeText(item.career || "N/A")}</h3>
                     <p>Target Career</p>
                 </div>
            <div class="summary-card">
@@ -207,52 +222,52 @@ function showHistoryResult(item) {
 
             <div class="result-section">
                 <h4>🎯 Career Goal</h4>
-                <p>${item.career || "Not available"}</p>
+                <p>${safeText(item.career || "Not available")}</p>
             </div>
 
             <div class="result-section">
                 <h4>🧠 Current Skills</h4>
-                <p>${item.skills || "Not available"}</p>
+                <p>${safeText(item.skills || "Not available")}</p>
             </div>
 
             <div class="result-section">
                 <h4>📊 Feasibility Rating</h4>
-                <p>${item.feasibilityRating || "Not available"}</p>
+                <p>${safeText(item.feasibilityRating || "Not available")}</p>
             </div>
 
             <div class="result-section">
                 <h4>✅ Recommended Skills</h4>
-                <p>${item.recommendation || "Not available"}</p>
+                <p>${safeText(item.recommendation || "Not available")}</p>
             </div>
 
             <div class="result-section">
                 <h4>❌ Missing Skills</h4>
-                <p>${item.skillGap || "Not available"}</p>
+                <p>${safeText(item.skillGap || "Not available")}</p>
             </div>
 
             <div class="result-section">
                 <h4>🚀 Suggested Roadmap</h4>
-                <p>${item.roadmap || "Not available"}</p>
+                <p>${safeText(item.roadmap || "Not available")}</p>
             </div>
 
             <div class="result-section">
                 <h4>⏳ Estimated Completion Time</h4>
-                <p>${item.estimatedTime || "Not available"}</p>
+                <p>${safeText(item.estimatedTime || "Not available")}</p>
             </div>
 
             <div class="result-section">
                 <h4>📌 Final AI Advisory</h4>
-                <p>${item.aiAdvisory || "Not available"}</p>
+                <p>${safeText(item.aiAdvisory || "Not available")}</p>
             </div>
 
             <div class="result-section future-section">
                 <h4>⚠️ AI Replacement Risk</h4>
-                <p>${item.aiReplacementRisk || "Not available"}</p>
+                <p>${safeText(item.aiReplacementRisk || "Not available")}</p>
             </div>
 
             <div class="result-section future-section">
                 <h4>🔮 Future Relevance of This Career</h4>
-                <p>${item.futureRelevance || "Not available"}</p>
+                <p>${safeText(item.futureRelevance || "Not available")}</p>
             </div>
 
 
@@ -291,37 +306,31 @@ async function openCareerHistoryResult(id) {
     }
 }
 
-async function deleteHistory(event, id) {
-    if (event) event.stopPropagation();
-
+async function deleteSavedReport(path, refresh) {
     try {
-        await fetch(`/history/${id}`, {
-    method: "DELETE",
-    headers: getAuthHeaders(false)
-});
-        loadCareerHistory();
-    } catch (error) {
-        alert("Unable to delete history.");
+        const response = await fetch(path, { method: "DELETE", headers: getAuthHeaders(false) });
+        const data = await response.json();
+        if (!response.ok || !data.success) {
+            alert(data.message || "Unable to delete the report.");
+            return;
+        }
+        // Invalidate copies of the saved report in this browser.
+        clearReportCache();
+        await refresh();
+    } catch {
+        alert("Unable to delete history. Please try again.");
     }
+}
+
+async function deleteHistory(event, id) {
+    event?.stopPropagation();
+    await deleteSavedReport("/history/" + encodeURIComponent(id), loadCareerHistory);
 }
 
 async function deleteAllHistory(event) {
-    if (event) event.stopPropagation();
-
-    const confirmDelete = confirm("Delete all career history?");
-    if (!confirmDelete) return;
-
-    try {
-        await fetch("/history", {
-    method: "DELETE",
-    headers: getAuthHeaders(false)
-});
-        loadCareerHistory();
-    } catch (error) {
-        alert("Unable to delete all history.");
-    }
+    event?.stopPropagation();
+    if (confirm("Delete all career history?")) await deleteSavedReport("/history", loadCareerHistory);
 }
-
 function closePopup() {
     const hidePopup = document.getElementById("hidePopup");
 
@@ -330,7 +339,7 @@ function closePopup() {
     }
 
     const popup = document.getElementById("popup");
-    if (popup) popup.style.display = "none";
+    if (popup?.open) popup.close();
 }
 
 function submitPopupReview() {
@@ -350,8 +359,8 @@ window.onload = () => {
     const popup = document.getElementById("popup");
 
     if (popup && localStorage.getItem("showPopupAfterLogin") === "true") {
-        popup.style.display = "flex";
         localStorage.removeItem("showPopupAfterLogin");
+        if (localStorage.getItem("popupClosed") !== "true") popup.showModal();
     }
 
     loadCareerHistory();
@@ -362,6 +371,7 @@ let dashboardReports = [];
 async function loadDashboardAnalytics() {
     const dashboardPage = document.querySelector(".career-dashboard-template");
     if (!dashboardPage) return;
+    const loadMessage = document.getElementById("dashboardLoadMessage");
 
     try {
         const response = await fetch("/analytics", {
@@ -369,7 +379,11 @@ async function loadDashboardAnalytics() {
 });
         const data = await response.json();
 
-        if (!data.success) return;
+        if (!data.success) {
+            if (loadMessage) loadMessage.textContent = data.message || "Dashboard data could not be loaded.";
+            return;
+        }
+        if (loadMessage) loadMessage.textContent = "";
 
         dashboardReports = data.allReports || [];
 
@@ -385,26 +399,32 @@ async function loadDashboardAnalytics() {
             `${data.totalCareerReports || 0} Career + ${data.totalResumeReports || 0} Resume reports`
         );
 
-        setText("averageScore", `${data.averageScore || 0}%`);
+        const hasReports = Number(data.totalAnalyses) > 0;
+        setText("averageScore", hasReports ? `${data.averageScore || 0}%` : "—");
         setText(
             "averageScoreBreakdown",
-            `Career Avg: ${data.careerAverageScore || 0}% | Resume Avg: ${data.resumeAverageScore || 0}%`
+            hasReports ? `Career Avg: ${data.careerAverageScore || 0}% | Resume Avg: ${data.resumeAverageScore || 0}%` : "No reports yet"
         );
 
-        setText("highestScore", `${data.highestScore || 0}%`);
+        setText("highestScore", hasReports ? `${data.highestScore || 0}%` : "—");
         setText(
             "highestCareer",
-            `${data.highestSource || "N/A"}: ${data.highestTitle || "N/A"}`
+            hasReports ? `${data.highestSource || "N/A"}: ${data.highestTitle || "N/A"}` : "No reports yet"
         );
 
-        setText("averageFutureDemand", `${data.averageFutureDemand || 0}%`);
+        const hasDemandReports = Number(data.demandTotal) > 0;
+        setText("averageFutureDemand", hasDemandReports ? `${data.averageFutureDemand || 0}%` : "—");
         setText(
             "futureDemandDetail",
-            `Highest Demand: ${data.highestDemandTitle || "N/A"}`
+            hasDemandReports ? `Highest demand: ${data.highestDemandTitle || "N/A"}` : "No demand estimates yet"
         );
 
         setText("profileStrengthText", data.profileStrength || "No Data");
         setText("profileStrengthNote", data.profileNote || "Based on Career + Resume data");
+        const strength = document.getElementById("dashboardProfileStrength");
+        if (strength) {
+            strength.dataset.level = String(data.profileStrength || "").toLowerCase();
+        }
 
         setText("highDemand", data.demandCounts?.high || 0);
         setText("mediumDemand", data.demandCounts?.medium || 0);
@@ -427,6 +447,7 @@ async function loadDashboardAnalytics() {
 
         const donut = document.querySelector(".donut");
         if (donut) {
+            donut.style.removeProperty("background");
             const high = data.demandCounts?.high || 0;
             const medium = data.demandCounts?.medium || 0;
             const low = data.demandCounts?.low || 0;
@@ -440,15 +461,27 @@ async function loadDashboardAnalytics() {
 
                 donut.style.background = `
                     conic-gradient(
-                        #22c55e 0 ${highEnd}%,
-                        #f59e0b ${highEnd}% ${mediumEnd}%,
-                        #ef4444 ${mediumEnd}% 100%
+                        var(--demand-high) 0 ${highEnd}%,
+                        var(--demand-medium) ${highEnd}% ${mediumEnd}%,
+                        var(--demand-low) ${mediumEnd}% 100%
                     )
                 `;
             }
         }
 
         const chartCanvas = document.getElementById("careerScoreChart");
+        const chartEmpty = document.getElementById("dashboardChartEmpty");
+        if (window.careerScoreLineChart) {
+            window.careerScoreLineChart.destroy();
+            window.careerScoreLineChart = null;
+        }
+        if (chartCanvas) chartCanvas.hidden = true;
+        if (chartEmpty) {
+            chartEmpty.hidden = false;
+            chartEmpty.textContent = data.recentAnalyses?.length
+                ? "Chart unavailable. Readiness scores are listed in recent analyses."
+                : "Your readiness trend will appear after you save an analysis.";
+        }
 
         if (
             chartCanvas &&
@@ -466,9 +499,10 @@ async function loadDashboardAnalytics() {
 
             const scores = chartItems.map(item => item.score || 0);
 
-            if (window.careerScoreLineChart) {
-                window.careerScoreLineChart.destroy();
-            }
+            chartCanvas.hidden = false;
+            if (chartEmpty) chartEmpty.hidden = true;
+
+            const chartColor = name => () => getComputedStyle(dashboardPage).getPropertyValue(name).trim();
 
             window.careerScoreLineChart = new Chart(chartCanvas, {
                 type: "line",
@@ -477,18 +511,19 @@ async function loadDashboardAnalytics() {
                     datasets: [{
                         label: "Readiness Score",
                         data: scores,
-                        borderColor: "#c084fc",
-                        backgroundColor: "rgba(192,132,252,0.18)",
-                        borderWidth: 4,
-                        tension: 0.45,
+                        borderColor: chartColor("--dashboard-accent"),
+                        backgroundColor: chartColor("--dashboard-chart-fill"),
+                        borderWidth: 2,
+                        cubicInterpolationMode: "monotone",
                         fill: true,
-                        pointRadius: 5,
-                        pointBackgroundColor: "#e879f9"
+                        pointRadius: 4,
+                        pointBackgroundColor: chartColor("--dashboard-accent")
                     }]
                 },
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
+                    animation: false,
                     plugins: {
                         legend: { display: false }
                     },
@@ -496,12 +531,12 @@ async function loadDashboardAnalytics() {
                         y: {
                             beginAtZero: true,
                             max: 100,
-                            ticks: { color: "#cbd5e1" },
-                            grid: { color: "rgba(255,255,255,0.06)" }
+                            ticks: { color: chartColor("--dashboard-muted"), maxTicksLimit: 5, callback: value => `${value}%` },
+                            grid: { color: chartColor("--dashboard-line") }
                         },
                         x: {
-                            ticks: { color: "#cbd5e1" },
-                            grid: { color: "rgba(255,255,255,0.04)" }
+                            ticks: { color: chartColor("--dashboard-muted"), maxRotation: 0, autoSkip: true },
+                            grid: { display: false }
                         }
                     }
                 }
@@ -519,22 +554,21 @@ renderDashboardRecentReports(dashboardReports, false);
             } else {
                 topBox.innerHTML = data.topCareers.slice(0, 5).map(item => `
                     <div class="career-interest-item">
-                        <span>${item.career}</span>
+                        <span>${safeText(item.career)}</span>
                         <strong>${item.count}</strong>
                     </div>
                 `).join("");
             }
         }
 
-        const skillCircle = document.querySelector(".skill-circle h2");
-        const skillPanelPercent = document.querySelector(".career-bottom-grid .career-panel:nth-child(2) .panel-head span");
-
-        if (skillCircle) {
-            skillCircle.innerText = `${data.skillMatchPercent || 0}%`;
-        }
-
-        if (skillPanelPercent) {
-            skillPanelPercent.innerText = `${data.skillMatchPercent || 0}%`;
+        const skillMeter = document.getElementById("dashboardSkillMeter");
+        const hasSkillScore = Number(data.totalAnalyses) > 0
+            && data.skillMatchPercent != null && data.skillMatchPercent !== ""
+            && Number.isFinite(Number(data.skillMatchPercent));
+        setText("dashboardSkillValue", hasSkillScore ? `${data.skillMatchPercent}%` : "—");
+        if (skillMeter) {
+            skillMeter.hidden = !hasSkillScore;
+            if (hasSkillScore) skillMeter.value = Number(data.skillMatchPercent);
         }
 
         setupDashboardSearch();
@@ -542,6 +576,7 @@ renderDashboardRecentReports(dashboardReports, false);
 
     } catch (error) {
         console.log("Dashboard analytics failed:", error);
+        if (loadMessage) loadMessage.textContent = "Dashboard data could not be loaded. Refresh to try again.";
     }
 }
 
@@ -569,18 +604,18 @@ function renderDashboardRecentReports(reports, showAll = false) {
     const visibleReports = showAll ? reports : reports.slice(0, 3);
 
     recentBox.innerHTML = visibleReports.map(item => `
-        <div class="recent-item" onclick="openDashboardReport('${item.type}', '${item._id}')">
-            <div>
-                <h4>${item.title || "Unknown Report"}</h4>
-                <p>${item.source || "Report"} • ${new Date(item.createdAt).toLocaleDateString()}</p>
-            </div>
-            <span>${item.score || 0}% Match</span>
-        </div>
+        <button type="button" class="recent-item" onclick="openDashboardReport('${item.type}', '${item._id}')">
+            <span>
+                <strong>${safeText(item.title || "Unknown Report")}</strong>
+                <small>${safeText(item.source || "Report")} • ${new Date(item.createdAt).toLocaleDateString()}</small>
+            </span>
+            <span>${item.score || 0}% match</span>
+        </button>
     `).join("");
 
     if (viewAllBtn) {
         viewAllBtn.style.display = reports.length > 3 ? "inline" : "none";
-        viewAllBtn.innerText = showAll ? "View Less" : "View All";
+        viewAllBtn.innerText = showAll ? "View fewer" : "View all";
     }
 }
 
@@ -626,10 +661,10 @@ function setupDashboardSearch() {
 
         resultsBox.style.display = "block";
         resultsBox.innerHTML = matches.map(item => `
-            <div class="dashboard-search-item" onclick="openDashboardReport('${item.type}', '${item._id}')">
-                <strong>${item.title || "Report"}</strong>
-                <p>${item.source || "Saved Report"} • ${item.score || 0}% Match</p>
-            </div>
+            <button type="button" class="dashboard-search-item" onclick="openDashboardReport('${item.type}', '${item._id}')">
+                <strong>${safeText(item.title || "Report")}</strong>
+                <span class="dashboard-result-meta">${safeText(item.source || "Saved Report")} • ${item.score || 0}% match estimate</span>
+            </button>
         `).join("");
     });
 
@@ -668,6 +703,10 @@ function applyBackgroundBrightness(value) {
 
     if (bgPercent) bgPercent.innerText = value + "%";
     localStorage.setItem("bgBrightness", value);
+    if (document.body.matches(".analytics-dashboard, .career-flow")) {
+        document.body.dataset.theme = value < 25 ? "light" : "dark";
+    }
+    window.careerScoreLineChart?.update("none");
 }
 
 if (bgSlider) {
@@ -771,7 +810,8 @@ function loadResumeResultPage() {
         return;
     }
 
-    resultBox.innerHTML = savedResult || "<p>No resume result found.</p>";
+    if (savedResult) renderSavedReport(resultBox, savedResult);
+    else resultBox.textContent = "No resume result found.";
 }
 
 document.addEventListener("DOMContentLoaded", loadResumeResultPage);
@@ -792,9 +832,9 @@ async function loadResumeHistory() {
 
         box.innerHTML = data.resumes.map(item => `
             <div class="history-item" onclick="openResumeHistoryResult('${item._id}')">
-                <button class="delete-btn" onclick="deleteResumeHistory(event, '${item._id}')">×</button>
+                <button type="button" class="delete-btn" aria-label="Delete resume report" onclick="deleteResumeHistory(event, '${item._id}')">×</button>
 
-                <h3>${item.targetCareer || "Resume Analysis"}</h3>
+                <h3><button type="button" class="career-history-open">${safeText(item.targetCareer || "Resume Analysis")}</button></h3>
 
                 <p><strong>Career Match:</strong> ${item.careerScore || 0}%</p>
                 <p><strong>Resume Strength:</strong> ${Math.round((Number(item.resumeScore) || 0) / 10)}/10</p>
@@ -945,20 +985,9 @@ async function openResumeHistoryResult(id) {
     }
 }
 async function deleteResumeHistory(event, id) {
-    event.stopPropagation();
-
-    try {
-       await fetch(`/resume-history/${id}`, {
-    method: "DELETE",
-    headers: getAuthHeaders(false)
-});
-        loadResumeHistory();
-
-    } catch (error) {
-        alert("Unable to delete resume history.");
-    }
+    event?.stopPropagation();
+    await deleteSavedReport("/resume-history/" + encodeURIComponent(id), loadResumeHistory);
 }
-
 function setupDashboardNotifications(notifications) {
     const bell = document.getElementById("notificationBell");
     const count = document.getElementById("notificationCount");
@@ -966,7 +995,24 @@ function setupDashboardNotifications(notifications) {
 
     if (!bell || !count || !dropdown) return;
 
-    count.innerText = notifications.length || 0;
+    const total = notifications.length || 0;
+    count.innerText = total;
+    bell.setAttribute("aria-label", `Notifications: ${total}`);
+
+    bell.onclick = function (event) {
+        event.stopPropagation();
+        bell.setAttribute("aria-expanded", String(dropdown.classList.toggle("show")));
+    };
+    bell.setAttribute("aria-expanded", "false");
+
+    dropdown.onclick = function (event) {
+        event.stopPropagation();
+    };
+
+    document.addEventListener("click", () => {
+        dropdown.classList.remove("show");
+        bell.setAttribute("aria-expanded", "false");
+    });
 
     if (!notifications || notifications.length === 0) {
         dropdown.innerHTML = `
@@ -979,19 +1025,19 @@ function setupDashboardNotifications(notifications) {
 
     dropdown.innerHTML = notifications.map((note, index) => `
         <div class="notification-group">
-            <div class="notification-title" onclick="toggleNotificationReports(${index})">
+            <button type="button" class="notification-title" aria-controls="notificationReports${index}" aria-expanded="false" onclick="toggleNotificationReports(${index})">
                 <span>${safeText(note.title)}</span>
                 <b>▼</b>
-            </div>
+            </button>
 
             <div class="notification-report-list" id="notificationReports${index}">
                 ${
                     note.reports && note.reports.length > 0
                     ? note.reports.map(report => `
-                        <div class="notification-report" onclick="openDashboardReport('${report.type}', '${report._id}')">
+                        <button type="button" class="notification-report" onclick="openDashboardReport('${report.type}', '${report._id}')">
                             <strong>${safeText(report.title)}</strong>
-                            <p>${safeText(report.source)} • ${report.score || 0}%</p>
-                        </div>
+                            <span class="dashboard-result-meta">${safeText(report.source)} • ${report.score || 0}% score estimate</span>
+                        </button>
                     `).join("")
                     : `<p class="notification-empty">No report details.</p>`
                 }
@@ -999,25 +1045,18 @@ function setupDashboardNotifications(notifications) {
         </div>
     `).join("");
 
-    bell.onclick = function (event) {
-        event.stopPropagation();
-        dropdown.classList.toggle("show");
-    };
-
-    dropdown.onclick = function (event) {
-        event.stopPropagation();
-    };
-
-    document.addEventListener("click", () => {
-        dropdown.classList.remove("show");
-    });
 }
 
 function toggleNotificationReports(index) {
     const box = document.getElementById(`notificationReports${index}`);
     if (!box) return;
 
-    box.classList.toggle("show");
+    const expanded = box.classList.toggle("show");
+    document.querySelector(`[aria-controls="${box.id}"]`)?.setAttribute("aria-expanded", String(expanded));
+}
+
+function validNewPasswordInput(value) {
+    return [...value].length >= 15 && new TextEncoder().encode(value).length <= 72;
 }
 
 async function registerUser() {
@@ -1026,12 +1065,12 @@ async function registerUser() {
     const password = document.getElementById("registerPassword")?.value.trim();
 
     if (!name || !email || !password) {
-        alert("Please fill all registration fields.");
+        showAuthMessage("Enter your name, email address, and password.", "error");
         return;
     }
 
-    if (password.length < 6) {
-        alert("Password must be at least 6 characters.");
+    if (!validNewPasswordInput(password)) {
+        showAuthMessage("Use at least 15 characters and no more than 72 UTF-8 bytes.", "error");
         return;
     }
 
@@ -1046,14 +1085,15 @@ async function registerUser() {
 
         const data = await response.json();
 
-        alert(data.message);
-
         if (data.success) {
+            sessionStorage.setItem("loginSuccessMessage", data.message || "Account created. You can now sign in.");
             window.location.href = "login.html";
+        } else {
+            showAuthMessage(data.message || "Registration failed. Please try again.", "error");
         }
 
     } catch (error) {
-        alert("Registration failed. Check backend server.");
+        showAuthMessage("Registration is unavailable right now. Please try again.", "error");
     }
 }
 
@@ -1063,7 +1103,7 @@ async function loginUser() {
     const password = document.getElementById("loginPassword")?.value.trim();
 
     if (!email || !password) {
-        alert("Please enter email and password.");
+        showAuthMessage("Enter your email address and password.", "error");
         return;
     }
 
@@ -1079,33 +1119,59 @@ async function loginUser() {
         const data = await response.json();
 
         if (!data.success) {
-            alert(data.message);
+            showAuthMessage(data.message || "Sign-in failed. Please try again.", "error");
             return;
         }
 
+        clearReportCache();
         localStorage.setItem("careerAIToken", data.token);
         localStorage.setItem("careerAIUser", JSON.stringify(data.user));
         localStorage.setItem("showPopupAfterLogin", "true");
 
-        alert("Login successful.");
-        showLoginSuccessPopup("Login successful! Welcome to CareerAI.");
+        showAuthMessage("Signed in. Opening CareerAI…");
 
 setTimeout(() => {
   window.location.href = "index.html";
 }, 1200);
 
     } catch (error) {
-        alert("Login failed. Check backend server.");
+        showAuthMessage("Sign-in is unavailable right now. Please try again.", "error");
     }
 }
 
 
-function logoutUser() {
-    localStorage.removeItem("careerAIToken");
-    localStorage.removeItem("careerAIUser");
-    window.location.href = "login.html";
+function clearReportCache() {
+    for (const key of ["careerResult", "resumeResult", "careerLoading", "resumeLoading"]) {
+        localStorage.removeItem(key);
+    }
 }
 
+async function logoutUser() {
+    const token = localStorage.getItem("careerAIToken");
+    function clearAccount() {
+        clearReportCache();
+        for (const key of ["careerAIToken", "careerAIUser", "resetEmail", "showPopupAfterLogin"]) {
+            localStorage.removeItem(key);
+        }
+    }
+    clearAccount();
+
+    try {
+        if (token) {
+            const response = await fetch("/logout", {
+                method: "POST",
+                headers: { Authorization: "Bearer " + token },
+                signal: AbortSignal.timeout(5000)
+            });
+            if (!response.ok && response.status !== 401) throw new Error("Revocation unavailable");
+        }
+    } catch {
+        sessionStorage.setItem("logoutWarning", "Signed out on this device. Server session revocation could not be confirmed.");
+    } finally {
+        clearAccount();
+        window.location.replace("login.html");
+    }
+}
 function protectFrontendPages() {
   const token = localStorage.getItem("careerAIToken");
 
@@ -1123,11 +1189,16 @@ function protectFrontendPages() {
   }
 
   if (!token) {
-    window.location.href = "login.html";
+    clearReportCache();
+    window.location.replace("login.html");
   }
 }
 
 document.addEventListener("DOMContentLoaded", protectFrontendPages);
+window.addEventListener("pageshow", event => { if (event.persisted) protectFrontendPages(); });
+window.addEventListener("storage", event => {
+    if (event.key === "careerAIToken" && event.oldValue && !event.newValue) protectFrontendPages();
+});
 
 function togglePasswordVisibility(inputId, button) {
     const input = document.getElementById(inputId);
@@ -1136,11 +1207,11 @@ function togglePasswordVisibility(inputId, button) {
 
     if (input.type === "password") {
         input.type = "text";
-        button.innerText = "🙈";
+        button.innerText = button.classList.contains("auth-password-toggle") ? "Hide" : "🙈";
         button.setAttribute("aria-label", "Hide password");
     } else {
         input.type = "password";
-        button.innerText = "👁️";
+        button.innerText = button.classList.contains("auth-password-toggle") ? "Show" : "👁️";
         button.setAttribute("aria-label", "Show password");
     }
 }
@@ -1219,12 +1290,12 @@ function toggleSmartPassword(hiddenId, visibleId, button) {
     if (isShowing) {
         visibleInput.dataset.showing = "false";
         maskSmartPassword(hiddenId, visibleId);
-        button.innerText = "👁️";
+        button.innerText = button.classList.contains("auth-password-toggle") ? "Show" : "👁️";
         button.setAttribute("aria-label", "Show password");
     } else {
         visibleInput.dataset.showing = "true";
         visibleInput.value = hiddenInput.value;
-        button.innerText = "🙈";
+        button.innerText = button.classList.contains("auth-password-toggle") ? "Hide" : "🙈";
         button.setAttribute("aria-label", "Hide password");
     }
 
@@ -1272,10 +1343,12 @@ function toggleAccountDropdown(event) {
     document.querySelectorAll(".account-dropdown").forEach(item => {
         if (item !== dropdown) {
             item.classList.remove("show");
+            item.parentElement.querySelector("[aria-controls]")?.setAttribute("aria-expanded", "false");
         }
     });
 
-    dropdown.classList.toggle("show");
+    const expanded = dropdown.classList.toggle("show");
+    accountMenu.querySelector("[aria-controls]")?.setAttribute("aria-expanded", String(expanded));
 }
 
 document.addEventListener("click", function (event) {
@@ -1283,7 +1356,18 @@ document.addEventListener("click", function (event) {
 
     document.querySelectorAll(".account-dropdown").forEach(dropdown => {
         dropdown.classList.remove("show");
+        dropdown.parentElement.querySelector("[aria-controls]")?.setAttribute("aria-expanded", "false");
     });
+});
+
+document.addEventListener("keydown", event => {
+    if (event.key !== "Escape" || document.querySelector("dialog[open]")) return;
+    const dropdown = document.querySelector(".account-dropdown.show, .notification-dropdown.show");
+    if (!dropdown) return;
+    const trigger = dropdown.parentElement.querySelector("[aria-controls]");
+    dropdown.classList.remove("show");
+    trigger?.setAttribute("aria-expanded", "false");
+    trigger?.focus();
 });
 
 document.addEventListener("DOMContentLoaded", updateAccountUI);
@@ -1302,6 +1386,13 @@ function getAuthHeaders(isJson = true) {
 
     return headers;
 }
+function showProfileMessage(id, message, state = "success") {
+    const status = document.getElementById(id);
+    if (!status) return;
+    status.dataset.state = state;
+    status.textContent = message;
+}
+
 async function loadProfileSummary() {
     const profilePage = document.querySelector(".profile-dashboard-card");
     if (!profilePage) return;
@@ -1321,7 +1412,7 @@ async function loadProfileSummary() {
         const data = await response.json();
 
         if (!data.success) {
-            alert(data.message || "Unable to load profile.");
+            showProfileMessage("profileLoadMessage", data.message || "Unable to load your profile.", "error");
             return;
         }
 
@@ -1329,6 +1420,12 @@ async function loadProfileSummary() {
         const stats = data.stats;
 
         document.getElementById("profileName").innerText = user.name || "User";
+        const avatar = document.getElementById("profileAvatar");
+        if (avatar) {
+            const initials = String(user.name || "").trim().split(/\s+/).filter(Boolean)
+                .slice(0, 2).map(part => Array.from(part)[0]).join("").toUpperCase();
+            avatar.textContent = initials || "—";
+        }
         document.getElementById("profileEmail").innerText = user.email || "No email";
         document.getElementById("profileCreated").innerText = user.createdAt
             ? new Date(user.createdAt).toLocaleDateString()
@@ -1343,10 +1440,11 @@ async function loadProfileSummary() {
         if (editNameInput) {
             editNameInput.value = user.name || "";
         }
+        showProfileMessage("profileLoadMessage", "");
 
     } catch (error) {
         console.log("Profile summary frontend error:", error);
-        alert("Profile loading failed. Check backend server.");
+        showProfileMessage("profileLoadMessage", "Your profile could not be loaded. Please try again.", "error");
     }
 }
 
@@ -1355,7 +1453,7 @@ async function updateProfileName() {
     const name = document.getElementById("editProfileName")?.value.trim();
 
     if (!name || name.length < 2) {
-        alert("Name must be at least 2 characters.");
+        showProfileMessage("profileNameMessage", "Use at least 2 characters for your display name.", "error");
         return;
     }
 
@@ -1368,7 +1466,7 @@ async function updateProfileName() {
 
         const data = await response.json();
 
-        alert(data.message);
+        showProfileMessage("profileNameMessage", data.message || (data.success ? "Display name saved." : "Profile update failed."), data.success ? "success" : "error");
 
         if (data.success) {
             localStorage.setItem("careerAIUser", JSON.stringify(data.user));
@@ -1378,7 +1476,7 @@ async function updateProfileName() {
 
     } catch (error) {
         console.log("Update profile frontend error:", error);
-        alert("Profile update failed.");
+        showProfileMessage("profileNameMessage", "Profile update failed. Please try again.", "error");
     }
 }
 
@@ -1388,17 +1486,17 @@ async function changeUserPassword() {
     const newPassword = document.getElementById("newPassword")?.value.trim();
 
     if (!currentPassword || !newPassword) {
-        alert("Please enter both current and new password.");
+        showProfileMessage("profilePasswordMessage", "Enter both your current and new password.", "error");
         return;
     }
 
     if (currentPassword === newPassword) {
-        alert("New password cannot be the same as current password.");
+        showProfileMessage("profilePasswordMessage", "Choose a password different from your current one.", "error");
         return;
     }
 
-    if (newPassword.length < 6) {
-        alert("New password must be at least 6 characters.");
+    if (!validNewPasswordInput(newPassword)) {
+        showProfileMessage("profilePasswordMessage", "Use at least 15 characters and no more than 72 UTF-8 bytes.", "error");
         return;
     }
 
@@ -1414,15 +1512,16 @@ async function changeUserPassword() {
 
         const data = await response.json();
 
-        alert(data.message);
-
         if (data.success) {
+            sessionStorage.setItem("loginSuccessMessage", data.message || "Password changed. Sign in with your new password.");
             logoutUser();
+        } else {
+            showProfileMessage("profilePasswordMessage", data.message || "Password change failed.", "error");
         }
 
     } catch (error) {
         console.log("Change password frontend error:", error);
-        alert("Password change failed.");
+        showProfileMessage("profilePasswordMessage", "Password change failed. Please try again.", "error");
     }
 }
 
@@ -1474,7 +1573,7 @@ if (forgotPasswordForm) {
       resetEmail = email;
       localStorage.setItem("resetEmail", email);
 
-      showAuthMessage("OTP sent to your email.", "success");
+      showAuthMessage(data.message || "If an account exists for that email, a code will be sent.", "success");
 
       forgotPasswordForm.style.display = "none";
       resetPasswordForm.style.display = "block";
@@ -1504,8 +1603,8 @@ if (resetPasswordForm) {
       return;
     }
 
-    if (newPassword.length < 6) {
-      showAuthMessage("Password must be at least 6 characters.", "error");
+    if (!validNewPasswordInput(newPassword)) {
+      showAuthMessage("Use at least 15 characters and no more than 72 UTF-8 bytes.", "error");
       return;
     }
 
@@ -1566,10 +1665,20 @@ function showLoginSuccessPopup(message) {
   }, 1000);
 }
 document.addEventListener("DOMContentLoaded", () => {
+  const warning = sessionStorage.getItem("logoutWarning");
+  if (warning && document.body.classList.contains("auth-flow")) {
+    showAuthMessage(warning, "error");
+    sessionStorage.removeItem("logoutWarning");
+    return;
+  }
   const loginSuccessMessage = sessionStorage.getItem("loginSuccessMessage");
 
   if (loginSuccessMessage) {
-    showLoginSuccessPopup(loginSuccessMessage);
+    if (document.body.classList.contains("auth-flow")) {
+      showAuthMessage(loginSuccessMessage);
+    } else {
+      showLoginSuccessPopup(loginSuccessMessage);
+    }
     sessionStorage.removeItem("loginSuccessMessage");
   }
 });
@@ -1582,35 +1691,35 @@ document.addEventListener("DOMContentLoaded", () => {
 function openCareerChat() {
     const overlay = document.getElementById("careerChatOverlay");
 
-    if (!overlay) return;
+    if (!overlay || overlay.open) return;
 
-    overlay.classList.add("show");
+    overlay.showModal();
     loadCareerChatHistory();
 }
 
 function closeCareerChat() {
     const overlay = document.getElementById("careerChatOverlay");
 
-    if (!overlay) return;
-
-    overlay.classList.remove("show");
+    if (overlay?.open) overlay.close();
 }
 
-function handleCareerChatEnter(event) {
-    if (event.key === "Enter") {
-        sendCareerChat();
-    }
+function showCareerChatFeedback(message) {
+    const feedback = document.getElementById("careerChatFeedback");
+    if (feedback) feedback.textContent = message;
 }
 
 function formatCareerChatText(text) {
-    return String(text || "")
+    return (text ? safeText(text) : "")
         .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
         .replace(/^### (.*$)/gim, "<h4>$1</h4>")
         .replace(/^## (.*$)/gim, "<h4>$1</h4>")
         .replace(/^# (.*$)/gim, "<h4>$1</h4>")
         .replace(/^\* (.*$)/gim, "<li>$1</li>")
         .replace(/^- (.*$)/gim, "<li>$1</li>")
-        .replace(/\n/g, "<br>");
+        .replace(/(?:^<li>.*<\/li>(?:\r?\n|$))+/gm, items => "<ul>" + items.replace(/\r?\n/g, "") + "</ul>")
+        .replace(/(<\/h4>|<\/ul>)\r?\n/g, "$1")
+        .replace(/\r?\n(?=<ul>)/g, "")
+        .replace(/\r?\n/g, "<br>");
 }
 
 function appendCareerChatMessage(type, text) {
@@ -1620,17 +1729,23 @@ function appendCareerChatMessage(type, text) {
 
     const messageDiv = document.createElement("div");
 
+    const content = document.createElement("div");
+    const label = document.createElement("span");
+    label.className = "counselor-message-label";
+    label.textContent = type === "user" ? "You" : "Counselor";
+
     if (type === "user") {
         messageDiv.className = "user-message";
-        messageDiv.textContent = text;
+        content.textContent = text;
     } else if (type === "loading") {
         messageDiv.className = "loading-message";
-        messageDiv.textContent = text;
+        content.textContent = text;
     } else {
         messageDiv.className = "bot-message professional-bot-message";
-        messageDiv.innerHTML = formatCareerChatText(text);
+        content.innerHTML = formatCareerChatText(text);
     }
 
+    messageDiv.append(label, content);
     chatBox.appendChild(messageDiv);
     chatBox.scrollTop = chatBox.scrollHeight;
 
@@ -1641,12 +1756,13 @@ async function sendCareerChat() {
     const input = document.getElementById("careerChatInput");
     const sendBtn = document.getElementById("careerChatSendBtn");
 
-    if (!input) return;
+    if (!input || sendBtn?.disabled) return;
 
     const message = input.value.trim();
 
     if (!message) {
-        alert("Please enter your career question.");
+        showCareerChatFeedback("Enter a career question before sending.");
+        input.focus();
         return;
     }
 
@@ -1658,21 +1774,19 @@ async function sendCareerChat() {
         return;
     }
 
-   const clearedMessage = document.querySelector(".cleared-chat-message");
-
-if (clearedMessage) {
-    clearedMessage.remove();
-}
-
-appendCareerChatMessage("user", message);
-
-input.value = "";
-    const loadingBubble = appendCareerChatMessage("loading", "CareerAI is thinking...");
+    showCareerChatFeedback("");
+    document.querySelector(".cleared-chat-message")?.remove();
+    appendCareerChatMessage("user", message);
+    input.value = "";
+    input.focus();
+    const loadingBubble = appendCareerChatMessage("loading", "Preparing a reply…");
+    const clearButton = document.querySelector("#careerChatOverlay .clear-chat-btn");
+    if (clearButton) clearButton.disabled = true;
 
     try {
         if (sendBtn) {
             sendBtn.disabled = true;
-            sendBtn.innerText = "Sending...";
+            sendBtn.innerText = "Sending…";
         }
 
         const response = await fetch("/chat", {
@@ -1703,13 +1817,14 @@ input.value = "";
             loadingBubble.remove();
         }
 
-        appendCareerChatMessage("bot", "Unable to connect with AI Career Counselor. Check backend server.");
+        appendCareerChatMessage("bot", "The counselor is unavailable right now. Please try again.");
 
     } finally {
         if (sendBtn) {
             sendBtn.disabled = false;
             sendBtn.innerText = "Send";
         }
+        if (clearButton) clearButton.disabled = false;
     }
 }
 
@@ -1718,6 +1833,7 @@ async function loadCareerChatHistory() {
 
     if (!chatBox) return;
 
+    const lastMessage = chatBox.lastElementChild;
     try {
         const response = await fetch("/chat-history", {
             headers: getAuthHeaders(false)
@@ -1725,15 +1841,11 @@ async function loadCareerChatHistory() {
 
         const data = await response.json();
 
-        if (!data.success || !data.chats || data.chats.length === 0) {
+        if (!data.success || !data.chats || data.chats.length === 0 || chatBox.lastElementChild !== lastMessage) {
             return;
         }
 
-        chatBox.innerHTML = `
-            <div class="bot-message">
-                Previous AI Career Counselor conversation loaded.
-            </div>
-        `;
+        chatBox.replaceChildren();
 
         data.chats
             .slice()
@@ -1761,23 +1873,22 @@ async function clearCareerChatHistory() {
         const data = await response.json();
 
         if (!data.success) {
-            alert(data.message || "Unable to clear chat history.");
+            showCareerChatFeedback(data.message || "Unable to clear chat history.");
             return;
         }
 
         const chatBox = document.getElementById("careerChatMessages");
 
-      if (chatBox) {
-    chatBox.innerHTML = `
-        <div class="bot-message cleared-chat-message">
-            Chat history cleared. Ask me your next career question.
-        </div>
-    `;
-}
+        if (chatBox) {
+            chatBox.replaceChildren();
+            appendCareerChatMessage("bot", "Chat history cleared. Ask me your next career question.")
+                ?.classList.add("cleared-chat-message");
+        }
+        showCareerChatFeedback("");
 
     } catch (error) {
         console.log("Clear chat history frontend error:", error);
-        alert("Unable to clear chat history. Check backend server.");
+        showCareerChatFeedback("Unable to clear chat history. Please try again.");
     }
 }
 
@@ -1855,7 +1966,6 @@ window.submitPopupReview = submitPopupReview;
 
 window.openCareerChat = openCareerChat;
 window.closeCareerChat = closeCareerChat;
-window.handleCareerChatEnter = handleCareerChatEnter;
 window.sendCareerChat = sendCareerChat;
 window.clearCareerChatHistory = clearCareerChatHistory;
 

@@ -1,0 +1,157 @@
+﻿.analytics-dashboard .career-help-card .counselor-launch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 4px 8px;
+  border: 1px solid var(--dashboard-line);
+  border-radius: 8px;
+  background: var(--dashboard-raised);
+  text-align: start;
+}
+.analytics-dashboard .counselor-launch:hover { border-color: var(--dashboard-accent); }
+.analytics-dashboard .counselor-icon {
+  position: relative;
+  flex: 0 0 13px;
+  height: 10px;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+}
+.analytics-dashboard .counselor-icon::after {
+  position: absolute;
+  inset: auto auto -3px 3px;
+  width: 4px;
+  height: 4px;
+  transform: skewY(-35deg);
+  border-inline-start: 1px solid currentColor;
+  content: "";
+}
+.analytics-dashboard .counselor-dialog {
+  position: fixed;
+  inset: 16px 16px 16px auto;
+  width: min(552px, calc(100vw - 32px));
+  max-width: none;
+  height: min(760px, calc(100dvh - 32px));
+  max-height: none;
+  margin: auto 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--dashboard-line);
+  border-radius: 16px;
+  background: var(--dashboard-surface);
+  color: var(--dashboard-ink);
+  box-shadow: 0 20px 48px rgb(0 0 0 / .22);
+}
+.analytics-dashboard .counselor-dialog::backdrop { background: rgb(10 16 22 / .52); }
+.analytics-dashboard:has(.counselor-dialog[open]) { overflow: hidden; }
+.analytics-dashboard .counselor-layout {
+  display: grid;
+  height: 100%;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+.analytics-dashboard .counselor-dialog .career-chat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 8px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--dashboard-line);
+}
+.analytics-dashboard .counselor-dialog .career-chat-header p { margin-top: 4px; font-size: 12px; }
+.analytics-dashboard .counselor-dialog .career-chat-header-actions { display: flex; gap: 4px; align-items: center; }
+.analytics-dashboard .counselor-dialog button {
+  min-height: 40px;
+  padding: 4px 8px;
+  border: 1px solid var(--dashboard-line);
+  border-radius: 8px;
+  background: var(--dashboard-surface);
+  color: var(--dashboard-ink);
+  font-size: 13px;
+  white-space: nowrap;
+}
+.analytics-dashboard .counselor-dialog button:hover { background: var(--dashboard-raised); }
+.analytics-dashboard .counselor-dialog .close-chat-btn { width: 40px; font-size: 24px; line-height: 1; }
+.analytics-dashboard .counselor-dialog .career-chat-messages {
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 20px;
+  background: var(--dashboard-bg);
+}
+.analytics-dashboard .counselor-dialog .career-chat-messages > div {
+  width: fit-content;
+  max-width: 90%;
+  margin-bottom: 16px;
+  padding: 10px 12px;
+  border: 1px solid var(--dashboard-line);
+  border-radius: 4px 12px 12px;
+  background: var(--dashboard-surface);
+  overflow-wrap: anywhere;
+}
+.analytics-dashboard .counselor-dialog .career-chat-messages .user-message {
+  margin-inline-start: auto;
+  border-radius: 12px 4px 12px 12px;
+  background: var(--dashboard-chart-fill);
+}
+.analytics-dashboard .counselor-message-label {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--dashboard-accent);
+  font-size: 12px;
+  font-weight: 600;
+}
+.analytics-dashboard .counselor-dialog .loading-message { color: var(--dashboard-muted); }
+.analytics-dashboard .counselor-dialog .loading-message div::before {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-inline-end: 6px;
+  border-radius: 50%;
+  background: var(--dashboard-accent);
+  content: "";
+}
+.analytics-dashboard .counselor-dialog .bot-message h4 { margin-block: 4px; }
+.analytics-dashboard .counselor-dialog .bot-message ul { margin: 4px 0 0; padding-inline-start: 16px; }
+.analytics-dashboard .counselor-dialog .career-chat-input-area {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  padding: 12px 20px;
+  padding-bottom: max(12px, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--dashboard-line);
+}
+.analytics-dashboard .counselor-dialog #careerChatFeedback { grid-column: 1 / -1; font-size: 12px; }
+.analytics-dashboard .counselor-dialog #careerChatFeedback:empty { display: none; }
+.analytics-dashboard .counselor-dialog #careerChatInput {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--dashboard-line);
+  border-radius: 8px;
+  background: var(--dashboard-bg);
+  color: var(--dashboard-ink);
+}
+.analytics-dashboard .counselor-dialog #careerChatInput::placeholder { color: var(--dashboard-muted); }
+.analytics-dashboard .counselor-dialog #careerChatSendBtn {
+  min-height: 44px;
+  padding-inline: 16px;
+  border-color: transparent;
+  background: #38bdf8;
+  color: #071923;
+  font-weight: 600;
+}
+.analytics-dashboard .counselor-dialog #careerChatSendBtn:hover { background: #7dd3fc; }
+.analytics-dashboard .counselor-dialog button:disabled { opacity: .65; cursor: default; }
+
+@media (max-width: 640px) {
+  .analytics-dashboard .counselor-dialog {
+    inset: auto 0 0;
+    width: 100%;
+    height: min(720px, 94dvh);
+    margin: 0;
+    border-radius: 16px 16px 0 0;
+  }
+  .analytics-dashboard .counselor-dialog :is(.career-chat-header, .career-chat-messages, .career-chat-input-area) { padding-inline: 12px; }
+  .analytics-dashboard .counselor-dialog .career-chat-header h3 { font-size: 17px; }
+  .analytics-dashboard .counselor-dialog #careerChatInput { font-size: 16px; }
+}

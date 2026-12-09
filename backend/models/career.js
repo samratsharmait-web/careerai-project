@@ -63,6 +63,7 @@ const CareerSchema = new mongoose.Schema(
   }
 );
 
+CareerSchema.index({ userId: 1, _id: -1 });
 const Career = mongoose.model("Career", CareerSchema);
 
 module.exports = Career;

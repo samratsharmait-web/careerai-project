@@ -20,14 +20,11 @@ const userSchema = new mongoose.Schema(
       type: String,
       required: true
     },
-    resetOtp: {
-  type: String,
-  default: null
-},
-resetOtpExpires: {
-  type: Date,
-  default: null
-}
+    sessionVersion: { type: Number, default: 0 },
+    // Retained only so legacy plaintext values can be unset during recovery.
+    resetOtp: { type: String, select: false },
+    resetOtpHash: { type: String, select: false },
+    resetOtpExpires: { type: Date, select: false }
   },
   {
     timestamps: true

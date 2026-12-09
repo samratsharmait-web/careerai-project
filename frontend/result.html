@@ -1,68 +1,43 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="icon" type="image/png" href="favicon.png">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Career Result | CareerAI</title>
-  <link rel="stylesheet" href="style.css">
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="career-flow.css">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <title>Career Report | CareerAI</title>
 </head>
-
-<body>
-  
-<header class="result-navbar">
-  <div class="result-brand">
-    <img src="logo.png" alt="CareerAI Logo">
-    <h2>CareerAI</h2>
-  </div>
-
-  <nav class="result-nav-links">
-    <a href="index.html">Home</a>
-    <a href="analyzer.html">New Analysis</a>
-    <a href="resume.html">Resume Career AI</a>
-    <a href="dashboard.html">Dashboard</a>
-  </nav>
-</header>
-
-<section class="premium-result-page">
-
-  <div class="premium-result-hero">
-    <a href="analyzer.html" class="back-link">← Back to Analyzer</a>
-    <span class="tag">AI Career Intelligence Report</span>
-    <h1>Your Personalized Career Report</h1>
-    <p>
-      A structured AI-generated analysis covering career fit, current skills,
-      missing skills, recommendations, roadmap, and future improvement direction.
-    </p>
-  </div>
-
-  <div class="result-dashboard-strip">
-    <div>
-      <h3>AI</h3>
-      <p>Career Intelligence</p>
-    </div>
-    <div>
-      <h3>Smart</h3>
-      <p>Skill Gap Analysis</p>
-    </div>
-    <div>
-      <h3>Live</h3>
-      <p>Saved History</p>
-    </div>
-  </div>
-
-  <main class="premium-result-container">
-    <div id="result">
-      <div class="loading-box">
-        <div class="loader"></div>
-        <p>Loading your AI career result...</p>
+<body class="career-flow">
+  <header class="flow-header">
+    <nav class="flow-nav" aria-label="Main navigation">
+      <a class="flow-brand" href="index.html"><span><img src="logo.png" alt="" width="32" height="32"></span>CareerAI</a>
+      <button type="button" class="flow-menu" aria-controls="flow-links" aria-expanded="false">Menu</button>
+      <div class="flow-links" id="flow-links">
+        <a href="index.html">Home</a>
+        <a href="analyzer.html">New analysis</a>
+        <a href="resume.html">Resume analysis</a>
+        <a href="dashboard.html">Dashboard</a>
       </div>
+      <label class="flow-brightness">
+        <span aria-hidden="true">&#9728;</span>
+        <input type="range" min="0" max="100" value="50" id="bgBrightnessSlider" aria-label="Background brightness">
+        <span id="bgPercent">50%</span>
+      </label>
+    </nav>
+  </header>
+  <main class="flow-main">
+    <header class="flow-heading">
+      <a class="flow-back" href="analyzer.html">&larr; Back to analyzer</a>
+      <h1>Career report</h1>
+      <p>Review your match, compare skills, and see what to work on next. AI-generated scores are estimates, not guarantees.</p>
+    </header>
+    <div id="result">
+      <div class="loading-box" role="status"><div class="loader" aria-hidden="true"></div><p>Loading your career report&hellip;</p></div>
     </div>
   </main>
-
-</section>
-
-<script src="script.js"></script>
+  <script src="career-flow.js"></script>
+  <script src="/assets/report-sanitizer.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>

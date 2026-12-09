@@ -87,6 +87,7 @@ const ResumeSchema = new mongoose.Schema(
   }
 );
 
+ResumeSchema.index({ userId: 1, _id: -1 });
 const Resume = mongoose.model("Resume", ResumeSchema);
 
 module.exports = Resume;

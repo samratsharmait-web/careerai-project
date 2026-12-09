@@ -1,67 +1,91 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="icon" type="image/png" href="favicon.png">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Resume Career AI | CareerAI</title>
-  <link rel="stylesheet" href="style.css">
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="career-flow.css">
+  <link rel="stylesheet" href="resume-flow.css">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <title>Resume Analysis | CareerAI</title>
 </head>
+<body class="career-flow resume-flow">
+  <header class="flow-header">
+    <nav class="flow-nav" aria-label="Main navigation">
+      <a class="flow-brand" href="index.html"><span><img src="logo.png" alt="" width="32" height="32"></span>CareerAI</a>
+      <button type="button" class="flow-menu" aria-controls="flow-links" aria-expanded="false">Menu</button>
+      <div class="flow-links" id="flow-links"><a href="index.html">Home</a>
+        <a href="analyzer.html">Analyzer</a>
+        <a href="resume.html" aria-current="page">Resume analysis</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="index.html#about">About</a></div>
+      <label class="flow-brightness">
+        <span aria-hidden="true">&#9728;</span>
+        <input type="range" min="0" max="100" value="50" id="bgBrightnessSlider" aria-label="Background brightness">
+        <span id="bgPercent">50%</span>
+      </label>
+    </nav>
+  </header>
 
-<body>
+  <main class="flow-main">
+    <header class="flow-heading">
+      <a class="flow-back" href="dashboard.html">&larr; Back to dashboard</a>
+      <h1>Resume analysis</h1>
+      <p>See how your resume fits a target role, which skills it demonstrates, and what you can strengthen.</p>
+    </header>
 
- <nav>
-    <div class="brand-logo">
-  <img src="logo.png" alt="CareerAI Logo">
-  <h2>CareerAI</h2>
-</div>
-
-  <div>
-    <a href="index.html">Home</a>
-    <a href="analyzer.html">Analyzer</a>
-   <a href="resume.html" class="active-link">Resume Career AI</a>
-    <a href="dashboard.html">Dashboard</a>
-    <a href="index.html#about">About</a>
-  </div>
-</nav>
-
-<section class="app-screen real-page-screen">
-
-  <div class="screen-header">
-    <a href="dashboard.html" class="back-link">← Back to Dashboard</a>
-    <span class="tag">AI Resume Intelligence</span>
-    <h2>Resume Career AI</h2>
-    <p>Upload or paste your resume. AI will analyze resume strength, shortlisting score, skills, missing keywords, and improvement suggestions.</p>
-  </div>
-
-  <div class="analyzer-layout screen-layout">
-
-    <div class="form-box">
-      <input id="resumeCareerInput" type="text" placeholder="Target Career: Software Engineer">
-      <input id="resumeFileInput" type="file" accept=".pdf,.docx,.txt,.png,.jpg,.jpeg">
-      <textarea id="resumeTextInput" placeholder="Paste your resume text here..."></textarea>
-
-      <textarea id="jobDescriptionInput" placeholder="Optional: Paste job description here..."></textarea>
-
-      <button id="resumeAnalyzeBtn" onclick="analyzeResume()">Analyze Resume</button>
+    <div class="flow-analyzer-grid">
+      <section class="flow-panel" aria-labelledby="resume-input-heading">
+        <h2 id="resume-input-heading">Resume and target role</h2>
+        <form class="flow-form" novalidate>
+          <fieldset>
+            <legend><span aria-hidden="true">01</span> Choose a target career</legend>
+            <label for="resumeCareerInput">Target career</label>
+            <input id="resumeCareerInput" type="text" required list="resume-careers" placeholder="e.g. Data analyst">
+            <datalist id="resume-careers">
+              <option value="Data analyst">
+              <option value="Software engineer">
+              <option value="UX designer">
+              <option value="Financial analyst">
+            </datalist>
+          </fieldset>
+          <fieldset>
+            <legend><span aria-hidden="true">02</span> Add a resume</legend>
+            <div class="resume-upload">
+              <div class="resume-file-icon" aria-hidden="true"></div>
+              <div class="resume-upload-main">
+                <label for="resumeFileInput">Upload a file</label>
+                <p class="flow-description" id="resume-file-help">PDF, DOCX, TXT, PNG, JPG, or JPEG. Image uploads use text recognition.</p>
+                <input id="resumeFileInput" type="file" accept=".pdf,.docx,.txt,.png,.jpg,.jpeg" aria-describedby="resume-file-help resume-file-error">
+                <button type="button" class="resume-remove" hidden>Clear selected file</button>
+                <p id="resume-file-error" role="alert" hidden></p>
+              </div>
+            </div>
+            <div class="resume-paste">
+              <label for="resumeTextInput">Or paste resume text</label>
+              <textarea id="resumeTextInput" rows="2" placeholder="Paste your experience, education, and skills"></textarea>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend><span aria-hidden="true">03</span> Add the job description <small>Optional</small></legend>
+            <label class="flow-visually-hidden" for="jobDescriptionInput">Job description</label>
+            <textarea id="jobDescriptionInput" rows="2" placeholder="Paste the responsibilities or requirements"></textarea>
+          </fieldset>
+          <div class="flow-form-actions">
+            <button type="submit" class="flow-primary" id="resumeAnalyzeBtn" onclick="analyzeResume()">Analyze resume</button>
+            <span id="resume-submit-status" role="status"></span>
+          </div>
+        </form>
+      </section>
+      <section class="flow-panel flow-history" aria-labelledby="resume-history-heading">
+        <h2 id="resume-history-heading">Analysis history</h2>
+        <p class="flow-description">Review saved AI-generated score estimates for your target roles.</p>
+        <div id="resumeHistoryBox" class="history-list" aria-live="polite"><p>Loading resume history&hellip;</p></div>
+      </section>
     </div>
-
-    <div class="history-panel">
-      <div class="history-panel-heading">
-      <h3>Resume Intelligence</h3>
-<p>After analysis, your full resume report will open on a separate result page.</p>
-      </div>
-
-      <div id="resumeHistoryBox" class="history-list">
-  <p>Loading resume history...</p>
-</div>
-    </div>
-
-  </div>
-
-</section>
-
-<script src="script.js"></script>
+  </main>
+  <script src="career-flow.js"></script>
+  <script src="script.js"></script>
+  <script src="resume-flow.js"></script>
 </body>
 </html>
