@@ -1,5 +1,4 @@
 ﻿const bcrypt = require("bcryptjs");
-const nodemailer = require("nodemailer");
 const jwt = require("jsonwebtoken");
 const User = require("./models/user");
 const protect = require("./middleware/auth");
@@ -18,13 +17,45 @@ const dotenv = require("dotenv");
 const { GoogleGenerativeAI } = require("@google/generative-ai");
 
 if (require.main === module) dotenv.config();
-const transporter = nodemailer.createTransport({
-  service: "gmail",
-  auth: {
-    user: process.env.EMAIL_USER,
-    pass: process.env.EMAIL_PASS
+
+async function sendBrevoEmail(email, subject, text) {
+  const apiKey = process.env.BREVO_API_KEY;
+  const senderEmail = process.env.BREVO_SENDER_EMAIL;
+
+  if (!apiKey || !senderEmail) {
+    throw new Error("Brevo configuration is missing");
   }
-});
+
+  const response = await fetch(
+    "https://api.brevo.com/v3/smtp/email",
+    {
+      method: "POST",
+      headers: {
+        "accept": "application/json",
+        "api-key": apiKey,
+        "content-type": "application/json"
+      },
+      body: JSON.stringify({
+        sender: {
+          name: process.env.BREVO_SENDER_NAME || "CareerAI",
+          email: senderEmail
+        },
+        to: [{ email }],
+        subject,
+        textContent: text
+      }),
+      signal: AbortSignal.timeout(15000)
+    }
+  );
+
+  if (!response.ok) {
+    console.error("Brevo email failed:", response.status);
+    throw new Error(`Email delivery failed: ${response.status}`);
+  }
+
+  return response.json();
+}
+
 
 const Career = require("./models/career");
 const Resume = require("./models/resume");
@@ -147,12 +178,11 @@ const recovery = createRecoveryHandlers({
     const minutes = Number(process.env.OTP_EXPIRY_MINUTES);
     return Number.isInteger(minutes) && minutes >= 1 && minutes <= 30 ? minutes : 10;
   },
-  sendCode: (email, otp, minutes) => transporter.sendMail({
-    from: process.env.EMAIL_FROM,
-    to: email,
-    subject: "CareerAI Password Reset OTP",
-    text: "Your password reset code is " + otp + ". It expires in " + minutes + " minutes. Ignore this email if you did not request it."
-  })
+  sendCode: (email, otp, minutes) => sendBrevoEmail(
+  email,
+  "CareerAI Password Reset OTP",
+  `Your password reset code is ${otp}. It expires in ${minutes} minutes. Ignore this email if you did not request a password reset.`
+)
 });
 app.post("/forgot-password", recovery.requestCode);
 app.post("/reset-password", recovery.resetPassword);
